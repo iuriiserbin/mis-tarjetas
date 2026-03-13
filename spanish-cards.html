@@ -1,0 +1,2442 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis Tarjetas — ES · UK · EN</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0a;
+    --surface: #1a1915;
+    --surface2: #242318;
+    --border: #2e2d26;
+    --accent: #e8b84b;
+    --accent2: #d45f3c;
+    --text: #f0ead6;
+    --text-muted: #8a8675;
+    --text-dim: #5a5849;
+    --green: #5c9e6a;
+    --red: #c45c5c;
+    --radius: 12px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Decorative background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -200px; left: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,184,75,0.04) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky; top: 0; z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo span { color: var(--text-muted); font-size: 14px; font-family: 'DM Sans', sans-serif; font-weight: 400; }
+
+  .header-nav { display: flex; gap: 8px; }
+
+  .btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.18s;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { color: var(--text); border-color: var(--text-dim); }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .btn-primary:hover { background: #f0c55a; transform: translateY(-1px); }
+  .btn-danger { background: var(--red); color: #fff; }
+  .btn-danger:hover { background: #d46b6b; }
+  .btn-success { background: var(--green); color: #fff; }
+  .btn-success:hover { background: #6aad78; }
+
+  /* ── VIEWS ── */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* ── MAIN LAYOUT ── */
+  .main-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: calc(100vh - 60px);
+  }
+
+  /* ── SIDEBAR ── */
+  aside {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    position: sticky;
+    top: 60px;
+    height: calc(100vh - 60px);
+    overflow-y: auto;
+  }
+
+  .sidebar-section {
+    padding: 0 16px 16px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+  }
+  .sidebar-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    padding: 0 4px;
+  }
+
+  .cat-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    text-align: left;
+    transition: all 0.15s;
+  }
+  .cat-btn:hover { background: var(--surface2); color: var(--text); }
+  .cat-btn.active { background: rgba(232,184,75,0.12); color: var(--accent); }
+  .cat-btn .count {
+    margin-left: auto;
+    font-size: 11px;
+    background: var(--surface2);
+    padding: 1px 7px;
+    border-radius: 20px;
+    color: var(--text-dim);
+  }
+  .cat-btn.active .count { background: rgba(232,184,75,0.15); color: var(--accent); }
+
+  /* ── CONTENT ── */
+  main { padding: 28px 32px; }
+
+  /* Stats bar */
+  .stats-bar {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    flex: 1;
+    text-align: center;
+  }
+  .stat-card .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-card .lbl { font-size: 11px; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+  /* Search + filter */
+  .toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    align-items: center;
+  }
+  .search-wrap { position: relative; flex: 1; }
+  .search-wrap input {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px 10px 38px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap::before {
+    content: '🔍';
+    position: absolute;
+    left: 12px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+  }
+
+  select.filter-sel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* Words grid */
+  .words-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .word-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all 0.18s;
+    position: relative;
+    overflow: hidden;
+  }
+  .word-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.18s;
+  }
+  .word-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .word-card:hover::before { opacity: 1; }
+  .word-card.learned::before { opacity: 1; background: var(--green); }
+  .word-card.learned { border-color: rgba(92,158,106,0.3); }
+
+  .word-es {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+  .word-uk { font-size: 13px; color: var(--text-muted); }
+  .word-en { font-size: 12px; color: #6a9abf; margin-top: 2px; }
+  .word-note { font-size: 11px; color: var(--text-dim); margin-top: 6px; font-style: italic; }
+  .word-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+  .word-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    background: var(--surface2);
+    border-radius: 20px;
+    color: var(--text-dim);
+  }
+  .learned-badge {
+    font-size: 11px;
+    color: var(--green);
+  }
+  .card-actions { display: flex; gap: 6px; }
+  .card-btn {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    color: var(--text-dim);
+    font-size: 14px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: color 0.15s;
+  }
+  .card-btn:hover { color: var(--text); }
+
+  /* Empty */
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    grid-column: 1/-1;
+  }
+  .empty-state .icon { font-size: 48px; margin-bottom: 16px; }
+  .empty-state h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--text); margin-bottom: 8px; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 32px;
+    width: 440px;
+    max-width: 95vw;
+    box-shadow: var(--shadow);
+    animation: slideUp 0.25s ease;
+  }
+  @keyframes slideUp { from { transform: translateY(20px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+
+  .modal-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    color: var(--text);
+  }
+
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.8px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group textarea { resize: vertical; min-height: 60px; }
+
+  .modal-actions { display: flex; gap: 10px; margin-top: 22px; justify-content: flex-end; }
+
+  /* ── STUDY VIEW ── */
+  .study-view { display: none; flex-direction: column; align-items: center; min-height: calc(100vh - 60px); padding: 32px 20px; }
+  .study-view.active { display: flex; }
+
+  .study-header {
+    width: 100%; max-width: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .study-meta { display: flex; gap: 20px; align-items: center; }
+  .progress-wrap {
+    width: 100%; max-width: 600px;
+    background: var(--surface);
+    border-radius: 4px;
+    height: 4px;
+    margin-bottom: 32px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 4px;
+    transition: width 0.4s ease;
+  }
+
+  /* Flip card */
+  .flip-container {
+    width: 100%;
+    max-width: 500px;
+    height: 280px;
+    perspective: 1200px;
+    cursor: pointer;
+    margin-bottom: 24px;
+  }
+  .flip-inner {
+    width: 100%; height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .flip-container.flipped .flip-inner { transform: rotateY(180deg); }
+
+  .flip-front, .flip-back {
+    position: absolute; inset: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backface-visibility: hidden;
+    padding: 32px;
+  }
+  .flip-back { transform: rotateY(180deg); background: var(--surface2); }
+
+  .card-hint {
+    position: absolute;
+    bottom: 16px;
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+
+  .flip-es {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--text);
+    text-align: center;
+    line-height: 1.1;
+  }
+  .flip-uk { font-size: 22px; color: var(--text-muted); text-align: center; }
+  .flip-note { font-size: 14px; color: var(--text-dim); font-style: italic; margin-top: 12px; text-align: center; }
+  .flip-tag { font-size: 12px; color: var(--accent); margin-bottom: 8px; }
+
+  .study-direction {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .answer-btns {
+    display: flex;
+    gap: 14px;
+    width: 100%;
+    max-width: 500px;
+  }
+  .answer-btn {
+    flex: 1;
+    padding: 14px;
+    border-radius: 12px;
+    border: 2px solid;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.18s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .answer-btn.wrong {
+    background: rgba(196,92,92,0.1);
+    border-color: var(--red);
+    color: var(--red);
+  }
+  .answer-btn.wrong:hover { background: rgba(196,92,92,0.25); transform: scale(1.02); }
+  .answer-btn.correct {
+    background: rgba(92,158,106,0.1);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .answer-btn.correct:hover { background: rgba(92,158,106,0.25); transform: scale(1.02); }
+
+  /* Study controls */
+  .study-controls {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .ctrl-group { display: flex; flex-direction: column; gap: 4px; }
+  .ctrl-label { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.8px; text-align: center; }
+  .ctrl-select {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  /* Results */
+  .results-screen {
+    text-align: center;
+    max-width: 400px;
+  }
+  .results-screen h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .res-cell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .res-cell .n {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+  }
+  .res-cell .l { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 2px; }
+  .res-cell.good .n { color: var(--green); }
+  .res-cell.bad .n { color: var(--red); }
+
+  /* TTS button */
+  .tts-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 4px 8px;
+    font-size: 16px;
+    margin-top: 8px;
+    transition: all 0.15s;
+  }
+  .tts-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── BANK MODAL ── */
+  .bank-modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    width: 820px;
+    max-width: 97vw;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+    animation: slideUp 0.25s ease;
+    overflow: hidden;
+  }
+  .bank-header {
+    padding: 20px 24px 0;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .bank-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .bank-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .bank-cats {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding-bottom: 14px;
+    overflow-x: auto;
+  }
+  .bank-cat-pill {
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .bank-cat-pill:hover { border-color: var(--accent); color: var(--accent); }
+  .bank-cat-pill.active { background: rgba(232,184,75,0.15); border-color: var(--accent); color: var(--accent); }
+
+  .bank-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 24px;
+  }
+  .bank-search {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 9px 14px 9px 36px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    margin-bottom: 14px;
+    transition: border-color 0.15s;
+  }
+  .bank-search:focus { border-color: var(--accent); }
+  .bank-search-wrap { position: relative; }
+  .bank-search-wrap::before {
+    content: '🔍';
+    position: absolute;
+    left: 10px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+  }
+
+  .bank-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 8px;
+  }
+  .bank-word-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: border-color 0.15s;
+  }
+  .bank-word-item:hover { border-color: var(--border); }
+  .bank-word-item.already-added { opacity: 0.4; }
+  .bank-word-text { flex: 1; min-width: 0; }
+  .bank-word-es { font-size: 14px; font-weight: 600; color: var(--text); }
+  .bank-word-uk { font-size: 12px; color: var(--text-muted); }
+  .bank-word-en { font-size: 11px; color: #5a8aab; margin-top: 1px; }
+  .bank-add-btn {
+    border: none;
+    background: rgba(232,184,75,0.15);
+    color: var(--accent);
+    border-radius: 6px;
+    width: 26px; height: 26px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+  .bank-add-btn:hover { background: rgba(232,184,75,0.3); transform: scale(1.1); }
+  .bank-add-btn:disabled { opacity: 0.3; cursor: default; transform: none; }
+  .bank-added-badge {
+    color: var(--green);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .bank-footer {
+    padding: 14px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+    gap: 12px;
+  }
+  .bank-footer-info { font-size: 13px; color: var(--text-muted); }
+  .bank-add-all-btn {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .bank-add-all-btn:hover { background: rgba(232,184,75,0.15); }
+
+  /* Responsive */
+  @media(max-width: 768px) {
+    .main-layout { grid-template-columns: 1fr; }
+    aside { display: none; }
+    main { padding: 16px; }
+    .study-view { padding: 16px; }
+    .flip-es { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">🇪🇸 Mis Tarjetas <span>іспанська · українська · англійська</span></div>
+  <div class="header-nav">
+    <button class="btn btn-ghost" onclick="showView('library')" data-i18n="nav_dict">📚 Словник</button>
+    <button class="btn btn-primary" onclick="showView('study')" data-i18n="nav_study">🎯 Вчити</button>
+    <button class="btn btn-ghost" onclick="openBankModal()" data-i18n="nav_bank">🏦 Банк слів</button>
+    <button class="btn btn-ghost" onclick="openModal('add-modal')" data-i18n="nav_add">➕ Додати</button>
+    <button class="btn btn-ghost" id="lang-toggle-btn" onclick="toggleLang()" style="font-size:18px; padding:6px 10px;" title="Switch language">🇺🇦</button>
+  </div>
+</header>
+
+<!-- LIBRARY VIEW -->
+<div id="library-view" class="view active">
+  <div class="main-layout">
+    <!-- Sidebar -->
+    <aside id="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label" data-i18n="filter">Фільтр</div>
+        <button class="cat-btn active" onclick="filterCat('all')">
+          🌐 <span data-i18n="filter_all">Усі слова</span> <span class="count" id="count-all">0</span>
+        </button>
+        <button class="cat-btn" onclick="filterCat('learning')" id="btn-learning">
+          🌱 <span data-i18n="filter_learning">Вчу</span> <span class="count" id="count-learning">0</span>
+        </button>
+        <button class="cat-btn" onclick="filterCat('learned')" id="btn-learned">
+          ✅ <span data-i18n="filter_learned">Вивчені</span> <span class="count" id="count-learned">0</span>
+        </button>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label" data-i18n="categories">Категорії</div>
+        <div id="sidebar-cats"></div>
+      </div>
+    </aside>
+
+    <!-- Main content -->
+    <main>
+      <div class="stats-bar">
+        <div class="stat-card">
+          <div class="num" id="stat-total">0</div>
+          <div class="lbl" data-i18n="stat_total">Всього слів</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="stat-learned">0</div>
+          <div class="lbl" data-i18n="stat_learned">Вивчено</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="stat-pct">0%</div>
+          <div class="lbl" data-i18n="stat_progress">Прогрес</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="stat-today">0</div>
+          <div class="lbl" data-i18n="stat_today">Додано сьогодні</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-wrap">
+          <input type="text" id="search-input" placeholder="Пошук слова..." data-i18n-ph="search_ph" oninput="renderWords()">
+        </div>
+        <select class="filter-sel" id="sort-sel" onchange="renderWords()">
+          <option value="newest" data-i18n="sort_newest">Спочатку нові</option>
+          <option value="az" data-i18n="sort_az">А → Я (іспанська)</option>
+          <option value="za" data-i18n="sort_za">Я → А</option>
+        </select>
+      </div>
+
+      <div class="words-grid" id="words-grid"></div>
+    </main>
+  </div>
+</div>
+
+<!-- STUDY VIEW -->
+<div id="study-view" class="study-view">
+  <div class="study-header">
+    <button class="btn btn-ghost" onclick="showView('library')" data-i18n="back">← Назад</button>
+    <div class="study-meta">
+      <span style="color:var(--text-muted); font-size:14px;" id="study-progress-text">0 / 0</span>
+    </div>
+  </div>
+
+  <!-- Controls -->
+  <div class="study-controls">
+    <div class="ctrl-group">
+      <div class="ctrl-label" data-i18n="lang_pair">Мовна пара</div>
+      <select class="ctrl-select" id="dir-sel">
+        <optgroup label="🇺🇦 Українська" data-i18n-lg="lg_uk">
+          <option value="es-uk">🇪🇸 → 🇺🇦 <span data-i18n="pair_es_uk">Іспанська → Укр</span></option>
+          <option value="uk-es">🇺🇦 → 🇪🇸 <span data-i18n="pair_uk_es">Укр → Іспанська</span></option>
+        </optgroup>
+        <optgroup label="🇬🇧 English">
+          <option value="es-en">🇪🇸 → 🇬🇧 Spanish → Eng</option>
+          <option value="en-es">🇬🇧 → 🇪🇸 Eng → Spanish</option>
+        </optgroup>
+        <optgroup label="🔀 Mix">
+          <option value="random-uk" data-i18n="pair_rnd_uk">🔀 Рандом (укр)</option>
+          <option value="random-en">🔀 Random (eng)</option>
+          <option value="random-all" data-i18n="pair_rnd_all">🔀 Рандом (всі)</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label" data-i18n="category">Категорія</div>
+      <select class="ctrl-select" id="study-cat-sel">
+        <option value="all" data-i18n="all_cats">Усі</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label" data-i18n="subset">Підбірка</div>
+      <select class="ctrl-select" id="subset-sel">
+        <option value="all" data-i18n="subset_all">Всі слова</option>
+        <option value="learning" data-i18n="subset_learning">Тільки не вивчені</option>
+        <option value="learned" data-i18n="subset_learned">Повторення</option>
+      </select>
+    </div>
+    <button class="btn btn-primary" onclick="startStudy()" data-i18n="start">▶ Почати</button>
+  </div>
+
+  <div class="progress-wrap" id="study-progress-wrap" style="display:none">
+    <div class="progress-bar" id="study-pbar" style="width:0%"></div>
+  </div>
+
+  <!-- Card -->
+  <div id="study-card-area" style="display:none; width:100%; max-width:500px; display:none; flex-direction:column; align-items:center;">
+    <div class="study-direction" id="study-dir-label">🇪🇸 → 🇺🇦</div>
+    <div class="flip-container" id="flip-card" onclick="flipCard()">
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="flip-tag" id="card-tag"></div>
+          <div class="flip-es" id="card-front"></div>
+          <button class="tts-btn" id="card-tts" onclick="event.stopPropagation(); speakCard()">🔊</button>
+          <div class="card-hint" data-i18n="hint_flip">натисни щоб перевернути</div>
+        </div>
+        <div class="flip-back">
+          <div class="flip-uk" id="card-back"></div>
+          <div class="flip-note" id="card-note"></div>
+          <div class="card-hint" data-i18n="hint_answer">обери результат</div>
+        </div>
+      </div>
+    </div>
+    <div class="answer-btns" id="answer-btns" style="display:none">
+      <button class="answer-btn wrong" onclick="answer(false)" data-i18n="btn_wrong">✗ Не знав</button>
+      <button class="answer-btn correct" onclick="answer(true)" data-i18n="btn_correct">✓ Знав!</button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="results-screen" class="results-screen" style="display:none">
+    <div style="font-size:48px; margin-bottom:8px;">🎉</div>
+    <h2 data-i18n="results_title">Раунд завершено!</h2>
+    <p style="color:var(--text-muted); margin-bottom:16px;" data-i18n="results_sub">Ось ваші результати:</p>
+    <div class="results-grid">
+      <div class="res-cell good"><div class="n" id="res-correct">0</div><div class="l" data-i18n="res_correct">Вірно</div></div>
+      <div class="res-cell bad"><div class="n" id="res-wrong">0</div><div class="l" data-i18n="res_wrong">Помилки</div></div>
+      <div class="res-cell"><div class="n" id="res-learned">0</div><div class="l" data-i18n="res_learned">Вивчено</div></div>
+      <div class="res-cell"><div class="n" id="res-total">0</div><div class="l" data-i18n="res_total">Всього</div></div>
+    </div>
+    <div style="font-size: 28px; font-family:'Playfair Display',serif; color:var(--accent); margin-bottom:20px;" id="res-pct"></div>
+    <div style="display:flex; gap:12px; justify-content:center;">
+      <button class="btn btn-primary" onclick="startStudy()" data-i18n="again">Ще раз</button>
+      <button class="btn btn-ghost" onclick="showView('library')" data-i18n="to_dict">До словника</button>
+    </div>
+  </div>
+</div>
+
+<!-- BANK MODAL -->
+<div class="modal-overlay" id="bank-modal">
+  <div class="bank-modal">
+    <div class="bank-header">
+      <div class="bank-header-top">
+        <div class="bank-title" data-i18n="bank_title">🏦 Банк слів</div>
+        <button class="btn btn-ghost" onclick="closeModal('bank-modal')" style="padding:6px 14px">✕</button>
+      </div>
+      <div class="bank-cats" id="bank-cats"></div>
+    </div>
+    <div class="bank-body">
+      <div class="bank-search-wrap">
+        <input class="bank-search" id="bank-search" placeholder="Пошук: іспанська, українська або English..." data-i18n-ph="bank_search_ph" oninput="renderBank()">
+      </div>
+      <div class="bank-grid" id="bank-grid"></div>
+    </div>
+    <div class="bank-footer">
+      <div class="bank-footer-info" id="bank-footer-info"></div>
+      <div style="display:flex; gap:10px;">
+        <button class="bank-add-all-btn" onclick="addAllVisible()" data-i18n="bank_add_all">➕ Додати всі нові</button>
+        <button class="btn btn-ghost" onclick="closeModal('bank-modal')" style="padding:8px 18px" data-i18n="close">Закрити</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADD MODAL -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal">
+    <div class="modal-title" data-i18n="add_title">➕ Нове слово</div>
+    <div class="form-group">
+      <label data-i18n="lbl_es">Іспанське слово</label>
+      <input type="text" id="add-es" placeholder="hola, gracias, hablar...">
+    </div>
+    <div class="form-group">
+      <label data-i18n="lbl_uk">Переклад (українською)</label>
+      <input type="text" id="add-uk" placeholder="привіт, дякую, говорити..." data-i18n-ph="ph_uk">
+    </div>
+    <div class="form-group">
+      <label data-i18n="lbl_en">Переклад (англійською) <span style="color:var(--text-dim);font-weight:400" data-i18n="optional">необов'язково</span></label>
+      <input type="text" id="add-en" placeholder="hello, thank you, to speak...">
+    </div>
+    <div class="form-group">
+      <label data-i18n="lbl_cat">Категорія</label>
+      <select id="add-cat">
+        <option value="Різне">📦 Різне</option>
+        <option value="Привітання">🤝 Привітання</option>
+        <option value="Сімʼя">👨‍👩‍👧 Сімʼя</option>
+        <option value="Професії">💼 Професії</option>
+        <option value="Тіло">🫀 Частини тіла</option>
+        <option value="Їжа">🍽️ Їжа та напої</option>
+        <option value="Овочі та фрукти">🥦 Овочі та фрукти</option>
+        <option value="Тварини">🐾 Тварини</option>
+        <option value="Дім">🏠 Дім</option>
+        <option value="Одяг">👕 Одяг</option>
+        <option value="Кольори">🎨 Кольори</option>
+        <option value="Числа">🔢 Числа</option>
+        <option value="Час">⏰ Час</option>
+        <option value="Транспорт">🚗 Транспорт</option>
+        <option value="Місто">🏙️ Місто та місця</option>
+        <option value="Природа">🌿 Природа</option>
+        <option value="Займенники">👤 Займенники</option>
+        <option value="Питання">❓ Питання</option>
+        <option value="Дієслова">⚡ Дієслова</option>
+        <option value="Прикметники">📝 Прикметники</option>
+        <option value="Прийменники">🔗 Прийменники та сполучники</option>
+        <option value="Фрази">💬 Фрази</option>
+        <option value="В магазині">🛒 В магазині</option>
+        <option value="В ресторані">🍷 В ресторані</option>
+        <option value="Кондитерська">🍰 Кондитерська</option>
+        <option value="Рибний відділ">🐟 Рибний відділ</option>
+        <option value="Мʼясний відділ">🥩 Мʼясний відділ</option>
+        <option value="Овочі та фрукти (магазин)">🥕 Овочі та фрукти (магазин)</option>
+        <option value="Магазин одягу">👗 Магазин одягу</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label data-i18n="lbl_note">Нотатка (приклади, контекст)</label>
+      <textarea id="add-note" placeholder="¡Hola! ¿Cómo estás?"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" onclick="closeModal('add-modal')" data-i18n="cancel">Скасувати</button>
+      <button class="btn btn-primary" onclick="addWord()" data-i18n="add_word">Додати слово</button>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <div class="modal-title" data-i18n="edit_title">✏️ Редагувати слово</div>
+    <input type="hidden" id="edit-id">
+    <div class="form-group">
+      <label data-i18n="lbl_es">Іспанське слово</label>
+      <input type="text" id="edit-es">
+    </div>
+    <div class="form-group">
+      <label data-i18n="lbl_uk">Переклад (українською)</label>
+      <input type="text" id="edit-uk">
+    </div>
+    <div class="form-group">
+      <label data-i18n="lbl_en">Переклад (англійською)</label>
+      <input type="text" id="edit-en">
+    </div>
+    <div class="form-group">
+      <label data-i18n="lbl_cat">Категорія</label>
+      <select id="edit-cat">
+        <option value="Різне">📦 Різне</option>
+        <option value="Привітання">🤝 Привітання</option>
+        <option value="Сімʼя">👨‍👩‍👧 Сімʼя</option>
+        <option value="Професії">💼 Професії</option>
+        <option value="Тіло">🫀 Частини тіла</option>
+        <option value="Їжа">🍽️ Їжа та напої</option>
+        <option value="Овочі та фрукти">🥦 Овочі та фрукти</option>
+        <option value="Тварини">🐾 Тварини</option>
+        <option value="Дім">🏠 Дім</option>
+        <option value="Одяг">👕 Одяг</option>
+        <option value="Кольори">🎨 Кольори</option>
+        <option value="Числа">🔢 Числа</option>
+        <option value="Час">⏰ Час</option>
+        <option value="Транспорт">🚗 Транспорт</option>
+        <option value="Місто">🏙️ Місто та місця</option>
+        <option value="Природа">🌿 Природа</option>
+        <option value="Займенники">👤 Займенники</option>
+        <option value="Питання">❓ Питання</option>
+        <option value="Дієслова">⚡ Дієслова</option>
+        <option value="Прикметники">📝 Прикметники</option>
+        <option value="Прийменники">🔗 Прийменники та сполучники</option>
+        <option value="Фрази">💬 Фрази</option>
+        <option value="В магазині">🛒 В магазині</option>
+        <option value="В ресторані">🍷 В ресторані</option>
+        <option value="Кондитерська">🍰 Кондитерська</option>
+        <option value="Рибний відділ">🐟 Рибний відділ</option>
+        <option value="Мʼясний відділ">🥩 Мʼясний відділ</option>
+        <option value="Овочі та фрукти (магазин)">🥕 Овочі та фрукти (магазин)</option>
+        <option value="Магазин одягу">👗 Магазин одягу</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label data-i18n="lbl_note">Нотатка</label>
+      <textarea id="edit-note"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-danger" onclick="deleteWord()" data-i18n="delete">🗑 Видалити</button>
+      <button class="btn btn-ghost" onclick="closeModal('edit-modal')" data-i18n="cancel">Скасувати</button>
+      <button class="btn btn-success" onclick="saveEdit()" data-i18n="save">Зберегти</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────────────
+const STORAGE_KEY = 'mis-tarjetas-v1';
+
+const CAT_ICONS = {
+  'Різне':'📦','Привітання':'🤝',"Сімʼя":'👨‍👩‍👧','Професії':'💼','Тіло':'🫀',
+  'Їжа':'🍽️','Овочі та фрукти':'🥦','Тварини':'🐾','Дім':'🏠','Одяг':'👕',
+  'Кольори':'🎨','Числа':'🔢','Час':'⏰','Транспорт':'🚗','Місто':'🏙️',
+  'Природа':'🌿','Займенники':'👤','Питання':'❓','Дієслова':'⚡',
+  'Прикметники':'📝','Прийменники':'🔗','Фрази':'💬',
+  'В магазині':'🛒','В ресторані':'🍽️🍷','Кондитерська':'🍰',
+  'Рибний відділ':'🐟','Мʼясний відділ':'🥩','Овочі та фрукти (магазин)':'🥕','Магазин одягу':'👗'
+};
+
+const CAT_EN = {
+  'Різне':'Miscellaneous','Привітання':'Greetings',"Сімʼя":'Family',
+  'Професії':'Professions','Тіло':'Body','Їжа':'Food',
+  'Овочі та фрукти':'Vegetables & Fruit','Тварини':'Animals','Дім':'Home',
+  'Одяг':'Clothing','Кольори':'Colors','Числа':'Numbers','Час':'Time',
+  'Транспорт':'Transport','Місто':'City','Природа':'Nature',
+  'Займенники':'Pronouns','Питання':'Questions','Дієслова':'Verbs',
+  'Прикметники':'Adjectives','Прийменники':'Prepositions','Фрази':'Phrases',
+  'В магазині':'At the Shop','В ресторані':'At the Restaurant','Кондитерська':'Bakery & Sweets',
+  'Рибний відділ':'Fish Counter','Мʼясний відділ':'Meat Counter',
+  'Овочі та фрукти (магазин)':'Fruit & Veg Shop','Магазин одягу':'Clothing Store'
+};
+
+function catLabel(cat) {
+  return uiLang === 'en' ? (CAT_EN[cat] || cat) : cat;
+}
+
+let words = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+let currentFilter = 'all';
+let currentCat = 'all';
+
+// Seed some starter words if empty
+if (words.length === 0) {
+  const seed = [
+    {es:'hola',uk:'привіт',en:'hello',cat:'Привітання',note:'¡Hola!'},
+    {es:'gracias',uk:'дякую',en:'thank you',cat:'Привітання',note:'Muchas gracias'},
+    {es:'por favor',uk:'будь ласка',en:'please',cat:'Привітання',note:''},
+    {es:'sí',uk:'так',en:'yes',cat:'Різне',note:''},
+    {es:'no',uk:'ні',en:'no',cat:'Різне',note:''},
+    {es:'agua',uk:'вода',en:'water',cat:'Їжа',note:'Un vaso de agua'},
+    {es:'casa',uk:'дім',en:'house',cat:'Дім',note:'Mi casa es tu casa'},
+    {es:'hablar',uk:'говорити',en:'to speak',cat:'Дієслова',note:'Hablar español'},
+    {es:'trabajar',uk:'працювати',en:'to work',cat:'Дієслова',note:''},
+    {es:'comer',uk:'їсти',en:'to eat',cat:'Дієслова',note:'Quiero comer'},
+    {es:'perro',uk:'собака',en:'dog',cat:'Тварини',note:''},
+    {es:'gato',uk:'кіт',en:'cat',cat:'Тварини',note:''},
+    {es:'rojo',uk:'червоний',en:'red',cat:'Кольори',note:''},
+    {es:'azul',uk:'синій',en:'blue',cat:'Кольори',note:''},
+    {es:'uno',uk:'один',en:'one',cat:'Числа',note:''},
+    {es:'dos',uk:'два',en:'two',cat:'Числа',note:''},
+  ];
+  words = seed.map((w,i) => ({...w, id: Date.now()+i, learned: false, added: Date.now()}));
+  saveWords();
+}
+
+function saveWords() { localStorage.setItem(STORAGE_KEY, JSON.stringify(words)); }
+
+// ─── i18n ────────────────────────────────────────────────
+const LANG_KEY = 'mis-tarjetas-lang';
+let uiLang = localStorage.getItem(LANG_KEY) || 'uk';
+
+const T = {
+  uk: {
+    // header
+    nav_dict: '📚 Словник', nav_study: '🎯 Вчити',
+    nav_bank: '🏦 Банк слів', nav_add: '➕ Додати',
+    // sidebar
+    filter: 'Фільтр', filter_all: 'Усі слова',
+    filter_learning: 'Вчу', filter_learned: 'Вивчені',
+    categories: 'Категорії',
+    // stats
+    stat_total: 'Всього слів', stat_learned: 'Вивчено',
+    stat_progress: 'Прогрес', stat_today: 'Додано сьогодні',
+    // toolbar
+    search_ph: 'Пошук слова...',
+    sort_newest: 'Спочатку нові',
+    sort_az: 'А → Я (іспанська)', sort_za: 'Я → А',
+    // word card actions
+    edit: '✏️', learn_mark: '✓ Вивчено', unlearn_mark: '✗ Знімити',
+    // study
+    back: '← Назад',
+    lang_pair: 'Мовна пара', category: 'Категорія', subset: 'Підбірка',
+    all_cats: 'Усі категорії',
+    pair_es_uk: 'Іспанська → Укр', pair_uk_es: 'Укр → Іспанська',
+    pair_rnd_uk: '🔀 Рандом (укр)', pair_rnd_all: '🔀 Рандом (всі)',
+    subset_all: 'Всі слова', subset_learning: 'Не вивчені', subset_learned: 'Повторення',
+    start: '▶ Почати',
+    hint_flip: 'натисни щоб перевернути', hint_answer: 'обери результат',
+    btn_wrong: '✗ Не знав', btn_correct: '✓ Знав!',
+    // results
+    results_title: 'Раунд завершено!', results_sub: 'Ось ваші результати:',
+    res_correct: 'Вірно', res_wrong: 'Помилки',
+    res_learned: 'Вивчено', res_total: 'Всього',
+    again: 'Ще раз', to_dict: 'До словника',
+    // bank
+    bank_title: '🏦 Банк слів',
+    bank_search_ph: 'Пошук: іспанська, українська або English...',
+    bank_add_all: '➕ Додати всі нові',
+    bank_footer: (total, inDeck, newCnt) => `${total} слів у банку · ${inDeck} вже у словнику · ${newCnt} нових`,
+    bank_empty: 'Нічого не знайдено',
+    bank_all: '🌐 Усі',
+    // add/edit modal
+    add_title: '➕ Нове слово', edit_title: '✏️ Редагувати слово',
+    lbl_es: 'Іспанське слово', lbl_uk: 'Переклад (українською)',
+    lbl_en: 'Переклад (англійською)', lbl_cat: 'Категорія',
+    lbl_note: 'Нотатка (приклади, контекст)',
+    ph_uk: 'привіт, дякую, говорити...',
+    optional: "необов'язково",
+    cancel: 'Скасувати', add_word: 'Додати слово',
+    save: 'Зберегти', delete: '🗑 Видалити',
+    close: 'Закрити',
+    // word card
+    learned_badge: 'Вивчено',
+    // alerts
+    alert_no_words: 'Немає слів для обраного фільтра',
+    alert_no_en: 'Немає слів з англійським перекладом.\nДодайте англійські переклади через кнопку ➕ або оберіть інший режим.',
+    confirm_delete: 'Видалити це слово?',
+  },
+  en: {
+    // header
+    nav_dict: '📚 Dictionary', nav_study: '🎯 Study',
+    nav_bank: '🏦 Word Bank', nav_add: '➕ Add',
+    // sidebar
+    filter: 'Filter', filter_all: 'All words',
+    filter_learning: 'Learning', filter_learned: 'Learned',
+    categories: 'Categories',
+    // stats
+    stat_total: 'Total words', stat_learned: 'Learned',
+    stat_progress: 'Progress', stat_today: 'Added today',
+    // toolbar
+    search_ph: 'Search words...',
+    sort_newest: 'Newest first',
+    sort_az: 'A → Z (Spanish)', sort_za: 'Z → A',
+    // word card actions
+    edit: '✏️', learn_mark: '✓ Mark learned', unlearn_mark: '✗ Unmark',
+    // study
+    back: '← Back',
+    lang_pair: 'Language pair', category: 'Category', subset: 'Subset',
+    all_cats: 'All categories',
+    pair_es_uk: 'Spanish → Ukr', pair_uk_es: 'Ukr → Spanish',
+    pair_rnd_uk: '🔀 Random (ukr)', pair_rnd_all: '🔀 Random (all)',
+    subset_all: 'All words', subset_learning: 'Not learned', subset_learned: 'Review',
+    start: '▶ Start',
+    hint_flip: 'tap to flip', hint_answer: 'choose result',
+    btn_wrong: '✗ Didn\'t know', btn_correct: '✓ Got it!',
+    // results
+    results_title: 'Round complete!', results_sub: 'Your results:',
+    res_correct: 'Correct', res_wrong: 'Errors',
+    res_learned: 'Learned', res_total: 'Total',
+    again: 'Again', to_dict: 'Back to dictionary',
+    // bank
+    bank_title: '🏦 Word Bank',
+    bank_search_ph: 'Search: Spanish, Ukrainian or English...',
+    bank_add_all: '➕ Add all new',
+    bank_footer: (total, inDeck, newCnt) => `${total} words in bank · ${inDeck} already added · ${newCnt} new`,
+    bank_empty: 'Nothing found',
+    bank_all: '🌐 All',
+    // add/edit modal
+    add_title: '➕ New word', edit_title: '✏️ Edit word',
+    lbl_es: 'Spanish word', lbl_uk: 'Ukrainian translation',
+    lbl_en: 'English translation', lbl_cat: 'Category',
+    lbl_note: 'Note (examples, context)',
+    ph_uk: 'pryvit, diakuiu, hovoryty...',
+    optional: 'optional',
+    cancel: 'Cancel', add_word: 'Add word',
+    save: 'Save', delete: '🗑 Delete',
+    close: 'Close',
+    // word card
+    learned_badge: 'Learned',
+    // alerts
+    alert_no_words: 'No words match the selected filter',
+    alert_no_en: 'No words with English translation.\nAdd English translations via ➕ or choose a different mode.',
+    confirm_delete: 'Delete this word?',
+  }
+};
+
+function t(key) { return T[uiLang][key] || T.uk[key] || key; }
+
+function applyLang() {
+  // text nodes
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (T[uiLang][key] !== undefined) el.textContent = T[uiLang][key];
+  });
+  // placeholders
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+    const key = el.dataset.i18nPh;
+    if (T[uiLang][key]) el.placeholder = T[uiLang][key];
+  });
+  // select options
+  document.querySelectorAll('select option[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (T[uiLang][key]) el.textContent = T[uiLang][key];
+  });
+  // dir-sel full rebuild to avoid optgroup label issue
+  const dirSel = document.getElementById('dir-sel');
+  if (dirSel) {
+    const cur = dirSel.value;
+    dirSel.innerHTML = `
+      <optgroup label="🇺🇦 ${uiLang==='en'?'Ukrainian':'Українська'}">
+        <option value="es-uk">🇪🇸 → 🇺🇦 ${t('pair_es_uk')}</option>
+        <option value="uk-es">🇺🇦 → 🇪🇸 ${t('pair_uk_es')}</option>
+      </optgroup>
+      <optgroup label="🇬🇧 English">
+        <option value="es-en">🇪🇸 → 🇬🇧 Spanish → Eng</option>
+        <option value="en-es">🇬🇧 → 🇪🇸 Eng → Spanish</option>
+      </optgroup>
+      <optgroup label="🔀 Mix">
+        <option value="random-uk">${t('pair_rnd_uk')}</option>
+        <option value="random-en">🔀 Random (eng)</option>
+        <option value="random-all">${t('pair_rnd_all')}</option>
+      </optgroup>`;
+    dirSel.value = cur;
+  }
+  // sort-sel
+  const sortSel = document.getElementById('sort-sel');
+  if (sortSel) {
+    const cur = sortSel.value;
+    sortSel.innerHTML = `
+      <option value="newest">${t('sort_newest')}</option>
+      <option value="az">${t('sort_az')}</option>
+      <option value="za">${t('sort_za')}</option>`;
+    sortSel.value = cur;
+  }
+  // subset-sel
+  const subSel = document.getElementById('subset-sel');
+  if (subSel) {
+    const cur = subSel.value;
+    subSel.innerHTML = `
+      <option value="all">${t('subset_all')}</option>
+      <option value="learning">${t('subset_learning')}</option>
+      <option value="learned">${t('subset_learned')}</option>`;
+    subSel.value = cur;
+  }
+  // lang toggle button flag
+  const btn = document.getElementById('lang-toggle-btn');
+  if (btn) btn.textContent = uiLang === 'uk' ? '🇬🇧' : '🇺🇦';
+  // logo subtitle
+  const logoSpan = document.querySelector('.logo span');
+  if (logoSpan) logoSpan.textContent = uiLang === 'en' ? 'Spanish · Ukrainian · English' : 'іспанська · українська · англійська';
+  // re-render dynamic parts
+  renderStats();
+  renderSidebar();
+  renderWords();
+  populateStudyCats();
+  if (document.getElementById('bank-modal').classList.contains('open')) {
+    renderBankCats();
+    renderBank();
+  }
+}
+
+function toggleLang() {
+  uiLang = uiLang === 'uk' ? 'en' : 'uk';
+  localStorage.setItem(LANG_KEY, uiLang);
+  applyLang();
+  // Refresh active study card (only updates category tag — word content stays the same)
+  const cardArea = document.getElementById('study-card-area');
+  if (cardArea && cardArea.style.display !== 'none' && studyDeck.length && studyIdx < studyDeck.length) {
+    const wasFlipped = isFlipped;
+    fillCardContent();
+    // Restore flip state if card was showing the back
+    if (wasFlipped) {
+      document.getElementById('flip-card').classList.add('flipped');
+      isFlipped = true;
+    }
+  }
+}
+
+
+function migrateEnFields() {
+  // Build flat lookup: es.toLowerCase() -> en
+  const bankLookup = {};
+  const articles = ['el ','la ','los ','las ','un ','una '];
+  for (const cat of Object.values(WORD_BANK)) {
+    for (const w of cat) {
+      if (!w.en) continue;
+      const key = w.es.toLowerCase();
+      bankLookup[key] = w.en;
+      // also index without leading article: "la casa" -> "casa"
+      for (const art of articles) {
+        if (key.startsWith(art)) {
+          bankLookup[key.slice(art.length)] = w.en;
+          break;
+        }
+      }
+    }
+  }
+  let changed = false;
+  for (const w of words) {
+    // treat empty string same as missing
+    if (!w.en || !w.en.trim()) {
+      // try exact match, then strip article from stored word
+      let found = bankLookup[w.es.toLowerCase()];
+      if (!found) {
+        for (const art of articles) {
+          if (w.es.toLowerCase().startsWith(art)) {
+            found = bankLookup[w.es.toLowerCase().slice(art.length)];
+            break;
+          }
+        }
+      }
+      if (found) { w.en = found; changed = true; }
+      else if (w.en === '') { w.en = undefined; changed = true; } // clean up empty strings
+    }
+  }
+  if (changed) saveWords();
+}
+// Run migration after WORD_BANK is defined (called at bottom of script)
+// ─── VIEWS ───────────────────────────────────────────────
+function showView(v) {
+  document.querySelectorAll('.view, .study-view').forEach(el => el.classList.remove('active'));
+  if (v === 'library') {
+    document.getElementById('library-view').classList.add('active');
+    renderAll();
+  } else {
+    document.getElementById('study-view').classList.add('active');
+    populateStudyCats();
+    resetStudy();
+  }
+}
+
+// ─── RENDER LIBRARY ──────────────────────────────────────
+function renderAll() {
+  renderSidebar();
+  renderStats();
+  renderWords();
+}
+
+function renderSidebar() {
+  const cats = {};
+  words.forEach(w => { cats[w.cat] = (cats[w.cat]||0)+1; });
+  const el = document.getElementById('sidebar-cats');
+  el.innerHTML = Object.entries(cats).map(([cat,cnt]) =>
+    `<button class="cat-btn ${currentCat===cat?'active':''}" onclick="filterByCat('${cat}')">
+      ${CAT_ICONS[cat]||'📦'} ${catLabel(cat)} <span class="count">${cnt}</span>
+    </button>`
+  ).join('');
+
+  document.getElementById('count-all').textContent = words.length;
+  document.getElementById('count-learning').textContent = words.filter(w=>!w.learned).length;
+  document.getElementById('count-learned').textContent = words.filter(w=>w.learned).length;
+
+  document.querySelectorAll('.sidebar-section .cat-btn').forEach(b => b.classList.remove('active'));
+  if (currentFilter==='all' && currentCat==='all') {
+    document.querySelector('.cat-btn[onclick="filterCat(\'all\')"]').classList.add('active');
+  } else if (currentFilter==='learning') {
+    document.getElementById('btn-learning').classList.add('active');
+  } else if (currentFilter==='learned') {
+    document.getElementById('btn-learned').classList.add('active');
+  }
+}
+
+function filterCat(f) {
+  currentFilter = f; currentCat = 'all';
+  renderAll();
+}
+function filterByCat(cat) {
+  currentFilter = 'all'; currentCat = cat;
+  renderAll();
+}
+
+function renderStats() {
+  const total = words.length;
+  const learned = words.filter(w=>w.learned).length;
+  const today = words.filter(w => new Date(w.added).toDateString()===new Date().toDateString()).length;
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-learned').textContent = learned;
+  document.getElementById('stat-pct').textContent = total ? Math.round(learned/total*100)+'%' : '0%';
+  document.getElementById('stat-today').textContent = today;
+}
+
+function renderWords() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const sort = document.getElementById('sort-sel').value;
+
+  let filtered = words.filter(w => {
+    if (currentFilter==='learning' && w.learned) return false;
+    if (currentFilter==='learned' && !w.learned) return false;
+    if (currentCat!=='all' && w.cat!==currentCat) return false;
+    if (q && !w.es.toLowerCase().includes(q) && !w.uk.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  if (sort==='az') filtered.sort((a,b)=>a.es.localeCompare(b.es));
+  else if (sort==='za') filtered.sort((a,b)=>b.es.localeCompare(a.es));
+  else filtered.sort((a,b)=>b.added-a.added);
+
+  const grid = document.getElementById('words-grid');
+  if (!filtered.length) {
+    grid.innerHTML = uiLang === 'en'
+      ? `<div class="empty-state"><div class="icon">🌱</div><h3>No words yet</h3><p>Add your first word or change the filter</p></div>`
+      : `<div class="empty-state"><div class="icon">🌱</div><h3>Слів поки немає</h3><p>Додайте перше слово або змініть фільтр</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(w => `
+    <div class="word-card ${w.learned?'learned':''}" onclick="openEdit(${w.id})">
+      <div class="word-es">${w.es}</div>
+      <div class="word-uk">${w.uk}</div>
+      ${w.en ? `<div class="word-en">🇬🇧 ${w.en}</div>` : ''}
+      ${w.note ? `<div class="word-note">${w.note}</div>` : ''}
+      <div class="word-meta">
+        <span class="word-tag">${CAT_ICONS[w.cat]||'📦'} ${catLabel(w.cat)}</span>
+        <div class="card-actions">
+          ${w.learned ? '<span class="learned-badge">✅</span>' : ''}
+          <button class="card-btn" onclick="event.stopPropagation(); toggleLearn(${w.id})" title="${uiLang==='en'?'Mark learned':'Вивчено'}">
+            ${w.learned ? '🔄' : '✓'}
+          </button>
+          <button class="card-btn" onclick="event.stopPropagation(); speakWord('${w.es.replace(/'/g,"\\'")}')">🔊</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── WORD ACTIONS ─────────────────────────────────────────
+function addWord() {
+  const es = document.getElementById('add-es').value.trim();
+  const uk = document.getElementById('add-uk').value.trim();
+  if (!es || !uk) { alert(uiLang==='en' ? 'Enter the word and translation' : 'Введіть слово і переклад'); return; }
+  words.push({
+    id: Date.now(),
+    es, uk,
+    en: document.getElementById('add-en').value.trim(),
+    cat: document.getElementById('add-cat').value,
+    note: document.getElementById('add-note').value.trim(),
+    learned: false,
+    added: Date.now()
+  });
+  saveWords();
+  closeModal('add-modal');
+  document.getElementById('add-es').value='';
+  document.getElementById('add-uk').value='';
+  document.getElementById('add-en').value='';
+  document.getElementById('add-note').value='';
+  renderAll();
+}
+
+function openEdit(id) {
+  const w = words.find(x=>x.id===id);
+  if (!w) return;
+  document.getElementById('edit-id').value = id;
+  document.getElementById('edit-es').value = w.es;
+  document.getElementById('edit-uk').value = w.uk;
+  document.getElementById('edit-en').value = w.en || '';
+  document.getElementById('edit-cat').value = w.cat;
+  document.getElementById('edit-note').value = w.note || '';
+  openModal('edit-modal');
+}
+
+function saveEdit() {
+  const id = parseInt(document.getElementById('edit-id').value);
+  const w = words.find(x=>x.id===id);
+  if (!w) return;
+  w.es = document.getElementById('edit-es').value.trim();
+  w.uk = document.getElementById('edit-uk').value.trim();
+  w.en = document.getElementById('edit-en').value.trim();
+  w.cat = document.getElementById('edit-cat').value;
+  w.note = document.getElementById('edit-note').value.trim();
+  saveWords(); closeModal('edit-modal'); renderAll();
+}
+
+function deleteWord() {
+  const id = parseInt(document.getElementById('edit-id').value);
+  if (!confirm(t('confirm_delete'))) return;
+  words = words.filter(x=>x.id!==id);
+  saveWords(); closeModal('edit-modal'); renderAll();
+}
+
+function toggleLearn(id) {
+  const w = words.find(x=>x.id===id);
+  if (w) { w.learned = !w.learned; saveWords(); renderAll(); }
+}
+
+// ─── TTS ─────────────────────────────────────────────────
+function speakWord(text) {
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'es-ES'; u.rate = 0.9;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+// ─── STUDY ───────────────────────────────────────────────
+let studyDeck = [], studyIdx = 0, studyCorrect = 0, studyWrong = 0, studyNewLearned = 0, isFlipped = false;
+
+function populateStudyCats() {
+  const cats = [...new Set(words.map(w=>w.cat))];
+  const sel = document.getElementById('study-cat-sel');
+  sel.innerHTML = `<option value="all">${t('all_cats')}</option>` +
+    cats.map(c=>`<option value="${c}">${CAT_ICONS[c]||'📦'} ${catLabel(c)}</option>`).join('');
+}
+
+function startStudy() {
+  const cat = document.getElementById('study-cat-sel').value;
+  const subset = document.getElementById('subset-sel').value;
+  const dir = document.getElementById('dir-sel').value;
+  const needsEn = dir === 'es-en' || dir === 'en-es' || dir === 'random-en';
+
+  let pool = words.filter(w => {
+    if (cat !== 'all' && w.cat !== cat) return false;
+    if (subset === 'learning' && w.learned) return false;
+    if (subset === 'learned' && !w.learned) return false;
+    if (needsEn && !(w.en && w.en.trim())) return false; // skip words without EN translation
+    return true;
+  });
+
+  if (!pool.length) {
+    if (needsEn) {
+      alert(t('alert_no_en'));
+    } else {
+      alert(t('alert_no_words'));
+    }
+    return;
+  }
+
+  // For random-all, skip words without en when EN pair is drawn — handled in resolvePair with '—'
+  studyDeck = pool.sort(() => Math.random()-0.5);
+  studyIdx = 0; studyCorrect = 0; studyWrong = 0; studyNewLearned = 0;
+
+  document.getElementById('results-screen').style.display='none';
+  const ca = document.getElementById('study-card-area');
+  ca.style.display='flex';
+  ca.style.opacity='1';
+  ca.style.transition='';
+  document.getElementById('study-progress-wrap').style.display='block';
+  cardTransitioning = false;
+  showStudyCard(false);
+}
+
+function resetStudy() {
+  document.getElementById('results-screen').style.display='none';
+  document.getElementById('study-card-area').style.display='none';
+  document.getElementById('study-progress-wrap').style.display='none';
+  document.getElementById('answer-btns').style.display='none';
+}
+
+let cardTransitioning = false;
+
+function resolvePair(dir, w) {
+  const pairs = {
+    'es-uk': { front: w.es, back: w.uk,           tts: 'es-ES', label: '🇪🇸 → 🇺🇦' },
+    'uk-es': { front: w.uk, back: w.es,            tts: null,    label: '🇺🇦 → 🇪🇸' },
+    'es-en': { front: w.es, back: (w.en&&w.en.trim())||'—',       tts: 'es-ES', label: '🇪🇸 → 🇬🇧' },
+    'en-es': { front: (w.en&&w.en.trim())||'—', back: w.es,       tts: 'en-US', label: '🇬🇧 → 🇪🇸' },
+  };
+  if (dir === 'random-uk')  dir = Math.random() > 0.5 ? 'es-uk' : 'uk-es';
+  else if (dir === 'random-en')  dir = Math.random() > 0.5 ? 'es-en' : 'en-es';
+  else if (dir === 'random-all') dir = ['es-uk','uk-es','es-en','en-es'][Math.floor(Math.random()*4)];
+  return pairs[dir] || pairs['es-uk'];
+}
+
+// Per-card direction (needed when dir is random, so each card is consistent)
+let currentCardPair = null;
+
+function fillCardContent() {
+  if (studyIdx >= studyDeck.length) return;
+  const w = studyDeck[studyIdx];
+  const dir = document.getElementById('dir-sel').value;
+  const pair = resolvePair(dir, w);
+  currentCardPair = pair;
+
+  document.getElementById('study-dir-label').textContent = pair.label;
+  document.getElementById('card-tag').textContent = (CAT_ICONS[w.cat]||'📦') + ' ' + catLabel(w.cat);
+  document.getElementById('card-front').textContent = pair.front;
+  document.getElementById('card-back').textContent = pair.back;
+  document.getElementById('card-note').textContent = w.note || '';
+  document.getElementById('card-tts').style.display = pair.tts ? 'inline-block' : 'none';
+
+  const pct = studyDeck.length ? (studyIdx / studyDeck.length * 100) : 0;
+  document.getElementById('study-pbar').style.width = pct + '%';
+  document.getElementById('study-progress-text').textContent = `${studyIdx + 1} / ${studyDeck.length}`;
+}
+
+function showStudyCard(animate) {
+  if (studyIdx >= studyDeck.length) { showResults(); return; }
+
+  const flipEl = document.getElementById('flip-card');
+  const flipInner = flipEl.querySelector('.flip-inner');
+
+  if (!animate) {
+    fillCardContent();
+    flipEl.classList.remove('flipped');
+    flipEl.style.opacity = '1';
+    isFlipped = false;
+    document.getElementById('answer-btns').style.display = 'none';
+    return;
+  }
+
+  cardTransitioning = true;
+  document.getElementById('answer-btns').style.display = 'none';
+
+  // Step 1: disable flip transition temporarily and instantly snap back
+  // but we still want the user to see it flip back — so we keep transition,
+  // remove 'flipped', wait for the CSS transition (500ms), THEN update text.
+  flipEl.classList.remove('flipped');
+
+  // Step 2: after the flip-back animation finishes (500ms), fade out the card
+  setTimeout(() => {
+    flipEl.style.transition = 'opacity 0.15s ease';
+    flipEl.style.opacity = '0';
+
+    // Step 3: while invisible, swap the text content
+    setTimeout(() => {
+      fillCardContent();
+      isFlipped = false;
+
+      // Step 4: fade back in
+      flipEl.style.opacity = '1';
+      setTimeout(() => {
+        flipEl.style.transition = '';
+        cardTransitioning = false;
+      }, 160);
+    }, 160);
+  }, 500);
+}
+
+function flipCard() {
+  if (isFlipped || cardTransitioning) return;
+  document.getElementById('flip-card').classList.add('flipped');
+  isFlipped = true;
+  setTimeout(() => {
+    document.getElementById('answer-btns').style.display = 'flex';
+  }, 480);
+}
+
+function speakCard() {
+  if (!currentCardPair || !currentCardPair.tts) return;
+  const w = studyDeck[studyIdx];
+  if (!w) return;
+  const text = currentCardPair.tts === 'en-US' ? (w.en || w.uk) : w.es;
+  if (!window.speechSynthesis) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = currentCardPair.tts; u.rate = 0.9;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+function answer(correct) {
+  if (cardTransitioning) return;
+  const w = studyDeck[studyIdx];
+  if (correct) {
+    studyCorrect++;
+    if (!w.learned) { w.learned = true; studyNewLearned++; saveWords(); }
+  } else {
+    studyWrong++;
+  }
+  studyIdx++;
+  showStudyCard(true);
+}
+
+function showResults() {
+  document.getElementById('study-card-area').style.display='none';
+  document.getElementById('results-screen').style.display='block';
+  const total = studyDeck.length;
+  const pct = total ? Math.round(studyCorrect/total*100) : 0;
+  document.getElementById('res-correct').textContent = studyCorrect;
+  document.getElementById('res-wrong').textContent = studyWrong;
+  document.getElementById('res-learned').textContent = studyNewLearned;
+  document.getElementById('res-total').textContent = total;
+  document.getElementById('res-pct').textContent = pct+'%';
+}
+
+// ─── MODAL UTILS ─────────────────────────────────────────
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if (e.target===m) m.classList.remove('open'); });
+});
+
+// keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (e.key==='Escape') document.querySelectorAll('.modal-overlay').forEach(m=>m.classList.remove('open'));
+  if (e.key===' ' && document.getElementById('study-view').classList.contains('active')) {
+    e.preventDefault(); flipCard();
+  }
+  if (e.key==='ArrowLeft' && isFlipped && !cardTransitioning) answer(false);
+  if (e.key==='ArrowRight' && isFlipped && !cardTransitioning) answer(true);
+});
+
+// ─── WORD BANK ────────────────────────────────────────────
+const WORD_BANK = {
+  'Привітання': [
+    {es:'hola',uk:'привіт',en:'hello'},{es:'adiós',uk:'до побачення',en:'goodbye'},
+    {es:'buenos días',uk:'доброго ранку',en:'good morning'},{es:'buenas tardes',uk:'добрий день',en:'good afternoon'},
+    {es:'buenas noches',uk:'добрий вечір',en:'good evening'},{es:'hasta luego',uk:'до зустрічі',en:'see you later'},
+    {es:'hasta mañana',uk:'до завтра',en:'see you tomorrow'},{es:'hasta pronto',uk:'скоро побачимось',en:'see you soon'},
+    {es:'bienvenido',uk:'ласкаво просимо',en:'welcome'},{es:'mucho gusto',uk:'дуже приємно',en:'nice to meet you'},
+    {es:'encantado',uk:'радий познайомитись',en:'pleased to meet you'},{es:'¿cómo estás?',uk:'як справи?',en:'how are you?'},
+    {es:'¿qué tal?',uk:'як ти?',en:'how\'s it going?'},{es:'muy bien',uk:'дуже добре',en:'very well'},
+    {es:'más o menos',uk:'так собі',en:'so-so'},{es:'gracias',uk:'дякую',en:'thank you'},
+    {es:'muchas gracias',uk:'велике дякую',en:'thank you very much'},{es:'de nada',uk:'будь ласка',en:'you\'re welcome'},
+    {es:'por favor',uk:'будь ласка',en:'please'},{es:'perdón',uk:'вибачте',en:'excuse me'},
+    {es:'lo siento',uk:'мені шкода',en:'I\'m sorry'},{es:'con permiso',uk:'дозвольте пройти',en:'excuse me (passing)'},
+    {es:'salud',uk:'будьмо',en:'cheers / bless you'},{es:'¿cómo te llamas?',uk:'як тебе звати?',en:'what\'s your name?'},
+    {es:'me llamo...',uk:'мене звати...',en:'my name is...'},{es:'¿de dónde eres?',uk:'звідки ти?',en:'where are you from?'},
+    {es:'soy de...',uk:'я з...',en:'I\'m from...'},
+  ],
+  "Сімʼя": [
+    {es:'la familia',uk:'сімʼя',en:'family'},{es:'el padre',uk:'батько',en:'father'},
+    {es:'la madre',uk:'мати',en:'mother'},{es:'el hijo',uk:'син',en:'son'},
+    {es:'la hija',uk:'донька',en:'daughter'},{es:'el hermano',uk:'брат',en:'brother'},
+    {es:'la hermana',uk:'сестра',en:'sister'},{es:'el abuelo',uk:'дідусь',en:'grandfather'},
+    {es:'la abuela',uk:'бабуся',en:'grandmother'},{es:'el nieto',uk:'онук',en:'grandson'},
+    {es:'la nieta',uk:'онучка',en:'granddaughter'},{es:'el tío',uk:'дядько',en:'uncle'},
+    {es:'la tía',uk:'тітка',en:'aunt'},{es:'el primo',uk:'двоюрідний брат',en:'cousin (m)'},
+    {es:'la prima',uk:'двоюрідна сестра',en:'cousin (f)'},{es:'el marido',uk:'чоловік',en:'husband'},
+    {es:'la esposa',uk:'дружина',en:'wife'},{es:'el novio',uk:'хлопець / наречений',en:'boyfriend / fiancé'},
+    {es:'la novia',uk:'дівчина / наречена',en:'girlfriend / fiancée'},{es:'el bebé',uk:'немовля',en:'baby'},
+    {es:'los padres',uk:'батьки',en:'parents'},{es:'los hijos',uk:'діти',en:'children'},
+    {es:'el gemelo',uk:'близнюк',en:'twin'},{es:'el suegro',uk:'свекор / тесть',en:'father-in-law'},
+    {es:'la suegra',uk:'свекруха / теща',en:'mother-in-law'},{es:'el yerno',uk:'зять',en:'son-in-law'},
+    {es:'la nuera',uk:'невістка',en:'daughter-in-law'},
+  ],
+  'Професії': [
+    {es:'el médico',uk:'лікар',en:'doctor'},{es:'el enfermero',uk:'медсестра',en:'nurse'},
+    {es:'el maestro',uk:'вчитель',en:'teacher'},{es:'el profesor',uk:'викладач',en:'professor'},
+    {es:'el ingeniero',uk:'інженер',en:'engineer'},{es:'el arquitecto',uk:'архітектор',en:'architect'},
+    {es:'el abogado',uk:'адвокат',en:'lawyer'},{es:'el juez',uk:'суддя',en:'judge'},
+    {es:'el policía',uk:'поліцейський',en:'police officer'},{es:'el bombero',uk:'пожежник',en:'firefighter'},
+    {es:'el cocinero',uk:'кухар',en:'cook / chef'},{es:'el camarero',uk:'офіціант',en:'waiter'},
+    {es:'el periodista',uk:'журналіст',en:'journalist'},{es:'el escritor',uk:'письменник',en:'writer'},
+    {es:'el actor',uk:'актор',en:'actor'},{es:'el músico',uk:'музикант',en:'musician'},
+    {es:'el piloto',uk:'пілот',en:'pilot'},{es:'el conductor',uk:'водій',en:'driver'},
+    {es:'el mecánico',uk:'механік',en:'mechanic'},{es:'el electricista',uk:'електрик',en:'electrician'},
+    {es:'el carpintero',uk:'тесля',en:'carpenter'},{es:'el fontanero',uk:'сантехнік',en:'plumber'},
+    {es:'el granjero',uk:'фермер',en:'farmer'},{es:'el soldado',uk:'солдат',en:'soldier'},
+    {es:'el científico',uk:'вчений',en:'scientist'},{es:'el programador',uk:'програміст',en:'programmer'},
+    {es:'el diseñador',uk:'дизайнер',en:'designer'},{es:'el fotógrafo',uk:'фотограф',en:'photographer'},
+  ],
+  'Тіло': [
+    {es:'la cabeza',uk:'голова',en:'head'},{es:'el cabello',uk:'волосся',en:'hair'},
+    {es:'la cara',uk:'обличчя',en:'face'},{es:'los ojos',uk:'очі',en:'eyes'},
+    {es:'la nariz',uk:'ніс',en:'nose'},{es:'la boca',uk:'рот',en:'mouth'},
+    {es:'los dientes',uk:'зуби',en:'teeth'},{es:'la lengua',uk:'язик',en:'tongue'},
+    {es:'las orejas',uk:'вуха',en:'ears'},{es:'el cuello',uk:'шия',en:'neck'},
+    {es:'los hombros',uk:'плечі',en:'shoulders'},{es:'el pecho',uk:'груди',en:'chest'},
+    {es:'el estómago',uk:'живіт',en:'stomach'},{es:'la espalda',uk:'спина',en:'back'},
+    {es:'el brazo',uk:'рука (від плеча)',en:'arm'},{es:'el codo',uk:'лікоть',en:'elbow'},
+    {es:'la mano',uk:'рука (кисть)',en:'hand'},{es:'el dedo',uk:'палець',en:'finger'},
+    {es:'la pierna',uk:'нога',en:'leg'},{es:'la rodilla',uk:'коліно',en:'knee'},
+    {es:'el pie',uk:'ступня',en:'foot'},{es:'el corazón',uk:'серце',en:'heart'},
+    {es:'el pulmón',uk:'легеня',en:'lung'},{es:'el hígado',uk:'печінка',en:'liver'},
+    {es:'el cerebro',uk:'мозок',en:'brain'},{es:'la piel',uk:'шкіра',en:'skin'},
+    {es:'el hueso',uk:'кістка',en:'bone'},{es:'el músculo',uk:'мʼяз',en:'muscle'},
+    {es:'la sangre',uk:'кров',en:'blood'},
+  ],
+  'Їжа': [
+    {es:'el pan',uk:'хліб',en:'bread'},{es:'la leche',uk:'молоко',en:'milk'},
+    {es:'el huevo',uk:'яйце',en:'egg'},{es:'la carne',uk:'мʼясо',en:'meat'},
+    {es:'el pollo',uk:'курка',en:'chicken'},{es:'el pescado',uk:'риба',en:'fish'},
+    {es:'el arroz',uk:'рис',en:'rice'},{es:'la pasta',uk:'паста',en:'pasta'},
+    {es:'la sopa',uk:'суп',en:'soup'},{es:'la ensalada',uk:'салат',en:'salad'},
+    {es:'el queso',uk:'сир',en:'cheese'},{es:'la mantequilla',uk:'масло',en:'butter'},
+    {es:'el aceite',uk:'олія',en:'oil'},{es:'la sal',uk:'сіль',en:'salt'},
+    {es:'el azúcar',uk:'цукор',en:'sugar'},{es:'el café',uk:'кава',en:'coffee'},
+    {es:'el té',uk:'чай',en:'tea'},{es:'el agua',uk:'вода',en:'water'},
+    {es:'el vino',uk:'вино',en:'wine'},{es:'la cerveza',uk:'пиво',en:'beer'},
+    {es:'el zumo',uk:'сік',en:'juice'},{es:'el helado',uk:'морозиво',en:'ice cream'},
+    {es:'el chocolate',uk:'шоколад',en:'chocolate'},{es:'la torta',uk:'торт',en:'cake'},
+    {es:'el desayuno',uk:'сніданок',en:'breakfast'},{es:'el almuerzo',uk:'обід',en:'lunch'},
+    {es:'la cena',uk:'вечеря',en:'dinner'},{es:'el bocadillo',uk:'бутерброд',en:'sandwich'},
+    {es:'la pizza',uk:'піца',en:'pizza'},{es:'la hamburguesa',uk:'гамбургер',en:'hamburger'},
+  ],
+  'Овочі та фрукти': [
+    {es:'la manzana',uk:'яблуко',en:'apple'},{es:'la naranja',uk:'апельсин',en:'orange'},
+    {es:'el limón',uk:'лимон',en:'lemon'},{es:'el plátano',uk:'банан',en:'banana'},
+    {es:'la fresa',uk:'полуниця',en:'strawberry'},{es:'la uva',uk:'виноград',en:'grapes'},
+    {es:'la sandía',uk:'кавун',en:'watermelon'},{es:'el melón',uk:'диня',en:'melon'},
+    {es:'el melocotón',uk:'персик',en:'peach'},{es:'la pera',uk:'груша',en:'pear'},
+    {es:'la cereza',uk:'вишня',en:'cherry'},{es:'el mango',uk:'манго',en:'mango'},
+    {es:'la piña',uk:'ананас',en:'pineapple'},{es:'el aguacate',uk:'авокадо',en:'avocado'},
+    {es:'el kiwi',uk:'ківі',en:'kiwi'},{es:'la tomate',uk:'помідор',en:'tomato'},
+    {es:'la patata',uk:'картопля',en:'potato'},{es:'la cebolla',uk:'цибуля',en:'onion'},
+    {es:'el ajo',uk:'часник',en:'garlic'},{es:'la zanahoria',uk:'морква',en:'carrot'},
+    {es:'el pepino',uk:'огірок',en:'cucumber'},{es:'el pimiento',uk:'перець',en:'pepper'},
+    {es:'la lechuga',uk:'салат (рослина)',en:'lettuce'},{es:'el brócoli',uk:'брокколі',en:'broccoli'},
+    {es:'la coliflor',uk:'цвітна капуста',en:'cauliflower'},{es:'el maíz',uk:'кукурудза',en:'corn'},
+    {es:'la berenjena',uk:'баклажан',en:'eggplant'},{es:'el champiñón',uk:'гриб',en:'mushroom'},
+    {es:'los guisantes',uk:'горох',en:'peas'},
+  ],
+  'Тварини': [
+    {es:'el perro',uk:'собака',en:'dog'},{es:'el gato',uk:'кіт',en:'cat'},
+    {es:'el caballo',uk:'кінь',en:'horse'},{es:'la vaca',uk:'корова',en:'cow'},
+    {es:'el toro',uk:'бик',en:'bull'},{es:'el cerdo',uk:'свиня',en:'pig'},
+    {es:'la oveja',uk:'вівця',en:'sheep'},{es:'la cabra',uk:'коза',en:'goat'},
+    {es:'el conejo',uk:'кролик',en:'rabbit'},{es:'el pollo',uk:'курка',en:'chicken'},
+    {es:'el pato',uk:'качка',en:'duck'},{es:'el gallo',uk:'півень',en:'rooster'},
+    {es:'el pájaro',uk:'птах',en:'bird'},{es:'el águila',uk:'орел',en:'eagle'},
+    {es:'el loro',uk:'папуга',en:'parrot'},{es:'el pez',uk:'риба',en:'fish'},
+    {es:'el tiburón',uk:'акула',en:'shark'},{es:'la ballena',uk:'кит',en:'whale'},
+    {es:'el delfín',uk:'дельфін',en:'dolphin'},{es:'el elefante',uk:'слон',en:'elephant'},
+    {es:'el león',uk:'лев',en:'lion'},{es:'el tigre',uk:'тигр',en:'tiger'},
+    {es:'el oso',uk:'ведмідь',en:'bear'},{es:'el lobo',uk:'вовк',en:'wolf'},
+    {es:'el zorro',uk:'лисиця',en:'fox'},{es:'la serpiente',uk:'змія',en:'snake'},
+    {es:'el cocodrilo',uk:'крокодил',en:'crocodile'},{es:'la mariposa',uk:'метелик',en:'butterfly'},
+    {es:'la abeja',uk:'бджола',en:'bee'},{es:'la araña',uk:'павук',en:'spider'},
+  ],
+  'Дім': [
+    {es:'la casa',uk:'будинок',en:'house'},{es:'el piso',uk:'квартира',en:'apartment / floor'},
+    {es:'la habitación',uk:'кімната',en:'room'},{es:'el salón',uk:'вітальня',en:'living room'},
+    {es:'la cocina',uk:'кухня',en:'kitchen'},{es:'el baño',uk:'ванна кімната',en:'bathroom'},
+    {es:'el dormitorio',uk:'спальня',en:'bedroom'},{es:'el comedor',uk:'їдальня',en:'dining room'},
+    {es:'la entrada',uk:'передпокій',en:'entrance / hallway'},{es:'el jardín',uk:'сад',en:'garden'},
+    {es:'el balcón',uk:'балкон',en:'balcony'},{es:'el garaje',uk:'гараж',en:'garage'},
+    {es:'el sótano',uk:'підвал',en:'basement'},{es:'el tejado',uk:'дах',en:'roof'},
+    {es:'la ventana',uk:'вікно',en:'window'},{es:'la puerta',uk:'двері',en:'door'},
+    {es:'la escalera',uk:'сходи',en:'stairs'},{es:'el suelo',uk:'підлога',en:'floor'},
+    {es:'el techo',uk:'стеля',en:'ceiling'},{es:'la pared',uk:'стіна',en:'wall'},
+    {es:'la silla',uk:'стілець',en:'chair'},{es:'la mesa',uk:'стіл',en:'table'},
+    {es:'el sofá',uk:'диван',en:'sofa'},{es:'la cama',uk:'ліжко',en:'bed'},
+    {es:'el armario',uk:'шафа',en:'wardrobe'},{es:'la lámpara',uk:'лампа',en:'lamp'},
+    {es:'el espejo',uk:'дзеркало',en:'mirror'},{es:'la nevera',uk:'холодильник',en:'fridge'},
+    {es:'el horno',uk:'духовка',en:'oven'},{es:'la lavadora',uk:'пральна машина',en:'washing machine'},
+  ],
+  'Одяг': [
+    {es:'la camiseta',uk:'футболка',en:'t-shirt'},{es:'la camisa',uk:'сорочка',en:'shirt'},
+    {es:'el pantalón',uk:'штани',en:'trousers'},{es:'los vaqueros',uk:'джинси',en:'jeans'},
+    {es:'el vestido',uk:'сукня',en:'dress'},{es:'la falda',uk:'спідниця',en:'skirt'},
+    {es:'el abrigo',uk:'пальто',en:'coat'},{es:'la chaqueta',uk:'куртка',en:'jacket'},
+    {es:'el jersey',uk:'светр',en:'sweater'},{es:'la sudadera',uk:'худі',en:'hoodie'},
+    {es:'el traje',uk:'костюм',en:'suit'},{es:'el bañador',uk:'купальник',en:'swimsuit'},
+    {es:'la ropa interior',uk:'нижня білизна',en:'underwear'},{es:'los calcetines',uk:'шкарпетки',en:'socks'},
+    {es:'los zapatos',uk:'туфлі',en:'shoes'},{es:'las zapatillas',uk:'кросівки',en:'sneakers'},
+    {es:'las botas',uk:'чоботи',en:'boots'},{es:'las sandalias',uk:'сандалії',en:'sandals'},
+    {es:'el cinturón',uk:'ремінь',en:'belt'},{es:'la corbata',uk:'краватка',en:'tie'},
+    {es:'el sombrero',uk:'капелюх',en:'hat'},{es:'la gorra',uk:'кепка',en:'cap'},
+    {es:'la bufanda',uk:'шарф',en:'scarf'},{es:'los guantes',uk:'рукавиці',en:'gloves'},
+    {es:'el bolso',uk:'сумка',en:'bag'},{es:'la mochila',uk:'рюкзак',en:'backpack'},
+  ],
+  'Кольори': [
+    {es:'rojo',uk:'червоний',en:'red'},{es:'azul',uk:'синій',en:'blue'},
+    {es:'verde',uk:'зелений',en:'green'},{es:'amarillo',uk:'жовтий',en:'yellow'},
+    {es:'naranja',uk:'помаранчевий',en:'orange'},{es:'morado',uk:'фіолетовий',en:'purple'},
+    {es:'rosa',uk:'рожевий',en:'pink'},{es:'blanco',uk:'білий',en:'white'},
+    {es:'negro',uk:'чорний',en:'black'},{es:'gris',uk:'сірий',en:'grey'},
+    {es:'marrón',uk:'коричневий',en:'brown'},{es:'beige',uk:'бежевий',en:'beige'},
+    {es:'dorado',uk:'золотий',en:'golden'},{es:'plateado',uk:'срібний',en:'silver'},
+    {es:'turquesa',uk:'бірюзовий',en:'turquoise'},{es:'celeste',uk:'блакитний',en:'light blue'},
+    {es:'oscuro',uk:'темний',en:'dark'},{es:'claro',uk:'світлий',en:'light'},
+    {es:'brillante',uk:'яскравий',en:'bright'},{es:'pálido',uk:'блідий',en:'pale'},
+  ],
+  'Числа': [
+    {es:'cero',uk:'нуль',en:'zero'},{es:'uno',uk:'один',en:'one'},
+    {es:'dos',uk:'два',en:'two'},{es:'tres',uk:'три',en:'three'},
+    {es:'cuatro',uk:'чотири',en:'four'},{es:'cinco',uk:'пʼять',en:'five'},
+    {es:'seis',uk:'шість',en:'six'},{es:'siete',uk:'сім',en:'seven'},
+    {es:'ocho',uk:'вісім',en:'eight'},{es:'nueve',uk:'девʼять',en:'nine'},
+    {es:'diez',uk:'десять',en:'ten'},{es:'once',uk:'одинадцять',en:'eleven'},
+    {es:'doce',uk:'дванадцять',en:'twelve'},{es:'trece',uk:'тринадцять',en:'thirteen'},
+    {es:'catorce',uk:'чотирнадцять',en:'fourteen'},{es:'quince',uk:'пʼятнадцять',en:'fifteen'},
+    {es:'veinte',uk:'двадцять',en:'twenty'},{es:'treinta',uk:'тридцять',en:'thirty'},
+    {es:'cuarenta',uk:'сорок',en:'forty'},{es:'cincuenta',uk:'пʼятдесят',en:'fifty'},
+    {es:'cien',uk:'сто',en:'one hundred'},{es:'mil',uk:'тисяча',en:'one thousand'},
+    {es:'primero',uk:'перший',en:'first'},{es:'segundo',uk:'другий',en:'second'},
+    {es:'tercero',uk:'третій',en:'third'},{es:'último',uk:'останній',en:'last'},
+    {es:'medio',uk:'половина',en:'half'},{es:'doble',uk:'подвійний',en:'double'},
+  ],
+  'Час': [
+    {es:'el tiempo',uk:'час / погода',en:'time / weather'},{es:'la hora',uk:'година',en:'hour'},
+    {es:'el minuto',uk:'хвилина',en:'minute'},{es:'el segundo',uk:'секунда',en:'second'},
+    {es:'el día',uk:'день',en:'day'},{es:'la semana',uk:'тиждень',en:'week'},
+    {es:'el mes',uk:'місяць',en:'month'},{es:'el año',uk:'рік',en:'year'},
+    {es:'hoy',uk:'сьогодні',en:'today'},{es:'ayer',uk:'вчора',en:'yesterday'},
+    {es:'mañana',uk:'завтра',en:'tomorrow'},{es:'ahora',uk:'зараз',en:'now'},
+    {es:'antes',uk:'раніше',en:'before'},{es:'después',uk:'потім',en:'after / later'},
+    {es:'pronto',uk:'незабаром',en:'soon'},{es:'tarde',uk:'пізно',en:'late'},
+    {es:'temprano',uk:'рано',en:'early'},{es:'siempre',uk:'завжди',en:'always'},
+    {es:'nunca',uk:'ніколи',en:'never'},{es:'a veces',uk:'іноді',en:'sometimes'},
+    {es:'lunes',uk:'понеділок',en:'Monday'},{es:'martes',uk:'вівторок',en:'Tuesday'},
+    {es:'miércoles',uk:'середа',en:'Wednesday'},{es:'jueves',uk:'четвер',en:'Thursday'},
+    {es:'viernes',uk:'пʼятниця',en:'Friday'},{es:'sábado',uk:'субота',en:'Saturday'},
+    {es:'domingo',uk:'неділя',en:'Sunday'},{es:'enero',uk:'січень',en:'January'},
+    {es:'febrero',uk:'лютий',en:'February'},{es:'marzo',uk:'березень',en:'March'},
+    {es:'abril',uk:'квітень',en:'April'},{es:'mayo',uk:'травень',en:'May'},
+    {es:'junio',uk:'червень',en:'June'},{es:'julio',uk:'липень',en:'July'},
+    {es:'agosto',uk:'серпень',en:'August'},{es:'septiembre',uk:'вересень',en:'September'},
+    {es:'octubre',uk:'жовтень',en:'October'},{es:'noviembre',uk:'листопад',en:'November'},
+    {es:'diciembre',uk:'грудень',en:'December'},
+  ],
+  'Транспорт': [
+    {es:'el coche',uk:'автомобіль',en:'car'},{es:'el autobús',uk:'автобус',en:'bus'},
+    {es:'el tren',uk:'поїзд',en:'train'},{es:'el metro',uk:'метро',en:'metro / subway'},
+    {es:'el tranvía',uk:'трамвай',en:'tram'},{es:'el taxi',uk:'таксі',en:'taxi'},
+    {es:'la bicicleta',uk:'велосипед',en:'bicycle'},{es:'la moto',uk:'мотоцикл',en:'motorbike'},
+    {es:'el avión',uk:'літак',en:'airplane'},{es:'el barco',uk:'корабель',en:'ship'},
+    {es:'el helicóptero',uk:'гелікоптер',en:'helicopter'},{es:'el camión',uk:'вантажівка',en:'truck'},
+    {es:'la furgoneta',uk:'мікроавтобус',en:'van'},{es:'el aeropuerto',uk:'аеропорт',en:'airport'},
+    {es:'la estación',uk:'станція / вокзал',en:'station'},{es:'el puerto',uk:'порт',en:'port'},
+    {es:'la parada',uk:'зупинка',en:'stop'},{es:'el billete',uk:'квиток',en:'ticket'},
+    {es:'el equipaje',uk:'багаж',en:'luggage'},{es:'el conductor',uk:'водій',en:'driver'},
+    {es:'el pasajero',uk:'пасажир',en:'passenger'},{es:'el semáforo',uk:'світлофор',en:'traffic light'},
+    {es:'la carretera',uk:'дорога',en:'road / highway'},{es:'el aparcamiento',uk:'парковка',en:'parking'},
+    {es:'la gasolinera',uk:'заправка',en:'gas station'},
+  ],
+  'Місто': [
+    {es:'la ciudad',uk:'місто',en:'city'},{es:'el pueblo',uk:'село / містечко',en:'village / town'},
+    {es:'la calle',uk:'вулиця',en:'street'},{es:'la plaza',uk:'площа',en:'square / plaza'},
+    {es:'el parque',uk:'парк',en:'park'},{es:'el supermercado',uk:'супермаркет',en:'supermarket'},
+    {es:'el mercado',uk:'ринок',en:'market'},{es:'el restaurante',uk:'ресторан',en:'restaurant'},
+    {es:'el café',uk:'кафе',en:'café'},{es:'el hotel',uk:'готель',en:'hotel'},
+    {es:'el hospital',uk:'лікарня',en:'hospital'},{es:'la farmacia',uk:'аптека',en:'pharmacy'},
+    {es:'el banco',uk:'банк',en:'bank'},{es:'la biblioteca',uk:'бібліотека',en:'library'},
+    {es:'el museo',uk:'музей',en:'museum'},{es:'el teatro',uk:'театр',en:'theatre'},
+    {es:'el cine',uk:'кінотеатр',en:'cinema'},{es:'la iglesia',uk:'церква',en:'church'},
+    {es:'el ayuntamiento',uk:'мерія',en:'town hall'},{es:'la escuela',uk:'школа',en:'school'},
+    {es:'la universidad',uk:'університет',en:'university'},{es:'el estadio',uk:'стадіон',en:'stadium'},
+    {es:'el gimnasio',uk:'спортзал',en:'gym'},{es:'la tienda',uk:'магазин',en:'shop'},
+    {es:'la peluquería',uk:'перукарня',en:'hairdresser'},{es:'el correos',uk:'пошта',en:'post office'},
+    {es:'la comisaría',uk:'відділок поліції',en:'police station'},
+  ],
+  'Природа': [
+    {es:'el sol',uk:'сонце',en:'sun'},{es:'la luna',uk:'місяць',en:'moon'},
+    {es:'las estrellas',uk:'зірки',en:'stars'},{es:'el cielo',uk:'небо',en:'sky'},
+    {es:'la nube',uk:'хмара',en:'cloud'},{es:'la lluvia',uk:'дощ',en:'rain'},
+    {es:'la nieve',uk:'сніг',en:'snow'},{es:'el viento',uk:'вітер',en:'wind'},
+    {es:'el trueno',uk:'грім',en:'thunder'},{es:'el rayo',uk:'блискавка',en:'lightning'},
+    {es:'el arco iris',uk:'веселка',en:'rainbow'},{es:'el mar',uk:'море',en:'sea'},
+    {es:'el océano',uk:'океан',en:'ocean'},{es:'el río',uk:'річка',en:'river'},
+    {es:'el lago',uk:'озеро',en:'lake'},{es:'la playa',uk:'пляж',en:'beach'},
+    {es:'la montaña',uk:'гора',en:'mountain'},{es:'el bosque',uk:'ліс',en:'forest'},
+    {es:'el desierto',uk:'пустеля',en:'desert'},{es:'el campo',uk:'поле',en:'field / countryside'},
+    {es:'la isla',uk:'острів',en:'island'},{es:'el volcán',uk:'вулкан',en:'volcano'},
+    {es:'el terremoto',uk:'землетрус',en:'earthquake'},{es:'la flor',uk:'квітка',en:'flower'},
+    {es:'el árbol',uk:'дерево',en:'tree'},{es:'la hierba',uk:'трава',en:'grass'},
+    {es:'la piedra',uk:'камінь',en:'stone'},{es:'la arena',uk:'пісок',en:'sand'},
+    {es:'el fuego',uk:'вогонь',en:'fire'},
+  ],
+  'Займенники': [
+    {es:'yo',uk:'я',en:'I'},{es:'tú',uk:'ти',en:'you (informal)'},
+    {es:'él',uk:'він',en:'he'},{es:'ella',uk:'вона',en:'she'},
+    {es:'nosotros',uk:'ми',en:'we'},{es:'vosotros',uk:'ви (неформ.)',en:'you all (Spain)'},
+    {es:'ellos',uk:'вони (ч.р.)',en:'they (m)'},{es:'ellas',uk:'вони (ж.р.)',en:'they (f)'},
+    {es:'usted',uk:'Ви (формально)',en:'you (formal)'},{es:'ustedes',uk:'Ви (мн.)',en:'you all (formal)'},
+    {es:'me',uk:'мені / мене',en:'me'},{es:'te',uk:'тобі / тебе',en:'you'},
+    {es:'le',uk:'йому / їй',en:'him / her'},{es:'nos',uk:'нам / нас',en:'us'},
+    {es:'os',uk:'вам / вас',en:'you all'},{es:'les',uk:'їм / їх',en:'them'},
+    {es:'mi',uk:'мій',en:'my'},{es:'tu',uk:'твій',en:'your'},
+    {es:'su',uk:'його / її / їх',en:'his / her / their'},{es:'nuestro',uk:'наш',en:'our'},
+    {es:'vuestro',uk:'ваш',en:'your (pl)'},{es:'esto',uk:'це',en:'this'},
+    {es:'eso',uk:'те',en:'that'},{es:'algo',uk:'щось',en:'something'},
+    {es:'nada',uk:'нічого',en:'nothing'},{es:'alguien',uk:'хтось',en:'someone'},
+    {es:'nadie',uk:'ніхто',en:'nobody'},
+  ],
+  'Питання': [
+    {es:'¿qué?',uk:'що?',en:'what?'},{es:'¿quién?',uk:'хто?',en:'who?'},
+    {es:'¿dónde?',uk:'де?',en:'where?'},{es:'¿cuándo?',uk:'коли?',en:'when?'},
+    {es:'¿cómo?',uk:'як?',en:'how?'},{es:'¿cuánto?',uk:'скільки?',en:'how much?'},
+    {es:'¿cuál?',uk:'який?',en:'which?'},{es:'¿por qué?',uk:'чому?',en:'why?'},
+    {es:'¿para qué?',uk:'навіщо?',en:'what for?'},{es:'¿con quién?',uk:'з ким?',en:'with whom?'},
+    {es:'¿a dónde?',uk:'куди?',en:'where to?'},{es:'¿de dónde?',uk:'звідки?',en:'where from?'},
+    {es:'¿desde cuándo?',uk:'з якого часу?',en:'since when?'},{es:'¿hasta cuándo?',uk:'до якого часу?',en:'until when?'},
+    {es:'¿cuántas veces?',uk:'скільки разів?',en:'how many times?'},{es:'¿verdad?',uk:'правда?',en:'right? / true?'},
+  ],
+  'Дієслова': [
+    {es:'ser',uk:'бути (постійно)',en:'to be (permanent)'},{es:'estar',uk:'бути (стан)',en:'to be (state)'},
+    {es:'tener',uk:'мати',en:'to have'},{es:'hacer',uk:'робити',en:'to do / make'},
+    {es:'ir',uk:'іти / їхати',en:'to go'},{es:'venir',uk:'приходити',en:'to come'},
+    {es:'poder',uk:'могти',en:'to be able to'},{es:'querer',uk:'хотіти',en:'to want'},
+    {es:'saber',uk:'знати (факт)',en:'to know (fact)'},{es:'conocer',uk:'знати (людину)',en:'to know (person)'},
+    {es:'hablar',uk:'говорити',en:'to speak'},{es:'escuchar',uk:'слухати',en:'to listen'},
+    {es:'ver',uk:'бачити',en:'to see'},{es:'mirar',uk:'дивитись',en:'to look at'},
+    {es:'leer',uk:'читати',en:'to read'},{es:'escribir',uk:'писати',en:'to write'},
+    {es:'comer',uk:'їсти',en:'to eat'},{es:'beber',uk:'пити',en:'to drink'},
+    {es:'dormir',uk:'спати',en:'to sleep'},{es:'vivir',uk:'жити',en:'to live'},
+    {es:'trabajar',uk:'працювати',en:'to work'},{es:'estudiar',uk:'вчитися',en:'to study'},
+    {es:'comprar',uk:'купувати',en:'to buy'},{es:'vender',uk:'продавати',en:'to sell'},
+    {es:'pagar',uk:'платити',en:'to pay'},{es:'llegar',uk:'прибувати',en:'to arrive'},
+    {es:'salir',uk:'виходити',en:'to leave / go out'},{es:'entrar',uk:'входити',en:'to enter'},
+    {es:'abrir',uk:'відкривати',en:'to open'},{es:'cerrar',uk:'закривати',en:'to close'},
+    {es:'dar',uk:'давати',en:'to give'},{es:'tomar',uk:'брати',en:'to take'},
+    {es:'llevar',uk:'нести',en:'to carry'},{es:'traer',uk:'приносити',en:'to bring'},
+    {es:'poner',uk:'класти',en:'to put'},{es:'sacar',uk:'діставати',en:'to take out'},
+    {es:'pedir',uk:'просити',en:'to ask for'},{es:'ayudar',uk:'допомагати',en:'to help'},
+    {es:'necesitar',uk:'потребувати',en:'to need'},{es:'pensar',uk:'думати',en:'to think'},
+    {es:'creer',uk:'вірити',en:'to believe'},{es:'sentir',uk:'відчувати',en:'to feel'},
+    {es:'llamar',uk:'дзвонити',en:'to call'},{es:'esperar',uk:'чекати',en:'to wait'},
+    {es:'empezar',uk:'починати',en:'to start'},{es:'terminar',uk:'закінчувати',en:'to finish'},
+    {es:'volver',uk:'повертатись',en:'to return'},
+  ],
+  'Прикметники': [
+    {es:'grande',uk:'великий',en:'big'},{es:'pequeño',uk:'маленький',en:'small'},
+    {es:'largo',uk:'довгий',en:'long'},{es:'corto',uk:'короткий',en:'short'},
+    {es:'alto',uk:'високий',en:'tall / high'},{es:'bajo',uk:'низький',en:'low / short'},
+    {es:'gordo',uk:'товстий',en:'fat'},{es:'delgado',uk:'худий',en:'thin'},
+    {es:'nuevo',uk:'новий',en:'new'},{es:'viejo',uk:'старий',en:'old'},
+    {es:'joven',uk:'молодий',en:'young'},{es:'bonito',uk:'гарний',en:'pretty'},
+    {es:'feo',uk:'потворний',en:'ugly'},{es:'bueno',uk:'хороший',en:'good'},
+    {es:'malo',uk:'поганий',en:'bad'},{es:'fácil',uk:'легкий',en:'easy'},
+    {es:'difícil',uk:'складний',en:'difficult'},{es:'rápido',uk:'швидкий',en:'fast'},
+    {es:'lento',uk:'повільний',en:'slow'},{es:'caro',uk:'дорогий',en:'expensive'},
+    {es:'barato',uk:'дешевий',en:'cheap'},{es:'limpio',uk:'чистий',en:'clean'},
+    {es:'sucio',uk:'брудний',en:'dirty'},{es:'lleno',uk:'повний',en:'full'},
+    {es:'vacío',uk:'порожній',en:'empty'},{es:'caliente',uk:'гарячий',en:'hot'},
+    {es:'frío',uk:'холодний',en:'cold'},{es:'dulce',uk:'солодкий',en:'sweet'},
+    {es:'amargo',uk:'гіркий',en:'bitter'},{es:'salado',uk:'солоний',en:'salty'},
+    {es:'fuerte',uk:'сильний',en:'strong'},{es:'débil',uk:'слабкий',en:'weak'},
+    {es:'rico',uk:'багатий / смачний',en:'rich / tasty'},{es:'pobre',uk:'бідний',en:'poor'},
+    {es:'feliz',uk:'щасливий',en:'happy'},{es:'triste',uk:'сумний',en:'sad'},
+    {es:'cansado',uk:'втомлений',en:'tired'},{es:'enfermo',uk:'хворий',en:'sick'},
+  ],
+  'Прийменники': [
+    {es:'en',uk:'в / на',en:'in / on'},{es:'a',uk:'до (напрямок)',en:'to'},
+    {es:'de',uk:'з / від',en:'of / from'},{es:'con',uk:'з (разом)',en:'with'},
+    {es:'sin',uk:'без',en:'without'},{es:'por',uk:'через / за',en:'for / through / by'},
+    {es:'para',uk:'для / щоб',en:'for / in order to'},{es:'sobre',uk:'про / над',en:'about / over'},
+    {es:'bajo',uk:'під',en:'under'},{es:'entre',uk:'між',en:'between'},
+    {es:'ante',uk:'перед',en:'before / in front of'},{es:'tras',uk:'після / за',en:'after / behind'},
+    {es:'desde',uk:'з (початок)',en:'from / since'},{es:'hasta',uk:'до (межа)',en:'until / up to'},
+    {es:'según',uk:'згідно з',en:'according to'},{es:'durante',uk:'під час',en:'during'},
+    {es:'dentro de',uk:'всередині',en:'inside'},{es:'fuera de',uk:'зовні',en:'outside'},
+    {es:'cerca de',uk:'поруч з',en:'near'},{es:'lejos de',uk:'далеко від',en:'far from'},
+    {es:'delante de',uk:'попереду',en:'in front of'},{es:'detrás de',uk:'позаду',en:'behind'},
+    {es:'encima de',uk:'зверху',en:'on top of'},{es:'debajo de',uk:'знизу',en:'under / below'},
+    {es:'al lado de',uk:'збоку',en:'next to'},{es:'y',uk:'і / та',en:'and'},
+    {es:'o',uk:'або',en:'or'},{es:'pero',uk:'але',en:'but'},
+    {es:'porque',uk:'тому що',en:'because'},{es:'aunque',uk:'хоча',en:'although'},
+    {es:'si',uk:'якщо',en:'if'},{es:'cuando',uk:'коли',en:'when'},
+  ],
+  'Фрази': [
+    {es:'¿cuánto cuesta?',uk:'скільки коштує?',en:'how much does it cost?'},
+    {es:'¿dónde está...?',uk:'де знаходиться...?',en:'where is...?'},
+    {es:'¿a qué hora?',uk:'о котрій годині?',en:'at what time?'},
+    {es:'no entiendo',uk:'я не розумію',en:'I don\'t understand'},
+    {es:'¿puede repetir?',uk:'можете повторити?',en:'can you repeat?'},
+    {es:'habla más despacio',uk:'говоріть повільніше',en:'speak more slowly'},
+    {es:'¿hablas español?',uk:'ти говориш іспанською?',en:'do you speak Spanish?'},
+    {es:'un poco',uk:'трохи',en:'a little'},{es:'estoy aprendiendo',uk:'я навчаюсь',en:'I\'m learning'},
+    {es:'¿me puede ayudar?',uk:'ви можете мені допомогти?',en:'can you help me?'},
+    {es:'tengo hambre',uk:'я голодний',en:'I\'m hungry'},{es:'tengo sed',uk:'я хочу пити',en:'I\'m thirsty'},
+    {es:'estoy cansado',uk:'я втомлений',en:'I\'m tired'},{es:'me duele',uk:'мені болить',en:'it hurts'},
+    {es:'llame a un médico',uk:'викличте лікаря',en:'call a doctor'},
+    {es:'¿dónde está el baño?',uk:'де туалет?',en:'where is the bathroom?'},
+    {es:'la cuenta, por favor',uk:'рахунок, будь ласка',en:'the bill, please'},
+    {es:'¿está incluido?',uk:'це включено?',en:'is it included?'},
+    {es:'quiero reservar',uk:'я хочу забронювати',en:'I want to book'},
+    {es:'tengo una reserva',uk:'у мене є бронювання',en:'I have a reservation'},
+    {es:'¿qué recomienda?',uk:'що ви рекомендуєте?',en:'what do you recommend?'},
+    {es:'me gusta',uk:'мені подобається',en:'I like it'},{es:'no me gusta',uk:'мені не подобається',en:'I don\'t like it'},
+    {es:'¡qué bueno!',uk:'як добре!',en:'how great!'},{es:'¡qué lástima!',uk:'яка шкода!',en:'what a pity!'},
+    {es:'¡ojo!',uk:'обережно!',en:'watch out!'},{es:'¡vamos!',uk:'ходімо!',en:'let\'s go!'},
+    {es:'¡claro!',uk:'звичайно!',en:'of course!'},{es:'¡por supuesto!',uk:'звісно!',en:'certainly!'},
+    {es:'quizás',uk:'можливо',en:'maybe'},{es:'depende',uk:'залежить',en:'it depends'},
+  ],
+  'Різне': [
+    {es:'sí',uk:'так',en:'yes'},{es:'no',uk:'ні',en:'no'},
+    {es:'también',uk:'також',en:'also'},{es:'tampoco',uk:'теж ні',en:'neither'},
+    {es:'muy',uk:'дуже',en:'very'},{es:'mucho',uk:'багато',en:'a lot'},
+    {es:'poco',uk:'мало',en:'a little'},{es:'más',uk:'більше',en:'more'},
+    {es:'menos',uk:'менше',en:'less'},{es:'todo',uk:'все',en:'everything'},
+    {es:'nada',uk:'нічого',en:'nothing'},{es:'aquí',uk:'тут',en:'here'},
+    {es:'allí',uk:'там',en:'there'},{es:'arriba',uk:'вгорі',en:'up / above'},
+    {es:'abajo',uk:'внизу',en:'down / below'},{es:'izquierda',uk:'ліво',en:'left'},
+    {es:'derecha',uk:'право',en:'right'},{es:'recto',uk:'прямо',en:'straight'},
+    {es:'el nombre',uk:'імʼя',en:'name'},{es:'el apellido',uk:'прізвище',en:'surname'},
+    {es:'la edad',uk:'вік',en:'age'},{es:'el idioma',uk:'мова',en:'language'},
+    {es:'el país',uk:'країна',en:'country'},{es:'España',uk:'Іспанія',en:'Spain'},
+    {es:'Ucrania',uk:'Україна',en:'Ukraine'},{es:'el español',uk:'іспанська мова',en:'Spanish'},
+    {es:'el ucraniano',uk:'українська мова',en:'Ukrainian'},{es:'el inglés',uk:'англійська мова',en:'English'},
+    {es:'el mundo',uk:'світ',en:'world'},{es:'la vida',uk:'життя',en:'life'},
+  ],
+
+  'В магазині': [
+    {es:'¿en qué le puedo ayudar?',uk:'Чим можу допомогти?',en:'How can I help you?'},
+    {es:'estoy mirando, gracias',uk:'Просто дивлюсь, дякую',en:'Just looking, thanks'},
+    {es:'¿cuánto cuesta esto?',uk:'Скільки це коштує?',en:'How much is this?'},
+    {es:'¿tiene algo más barato?',uk:'Є щось дешевше?',en:'Do you have something cheaper?'},
+    {es:'¿hay descuento?',uk:'Є знижка?',en:'Is there a discount?'},
+    {es:'está en oferta',uk:'Це за акційною ціною',en:'It\'s on sale'},
+    {es:'me lo llevo',uk:'Я це візьму',en:'I\'ll take it'},
+    {es:'¿dónde está la caja?',uk:'Де каса?',en:'Where is the checkout?'},
+    {es:'¿puedo pagar con tarjeta?',uk:'Можна оплатити карткою?',en:'Can I pay by card?'},
+    {es:'¿acepta efectivo?',uk:'Приймаєте готівку?',en:'Do you accept cash?'},
+    {es:'¿me da una bolsa?',uk:'Дасте пакет?',en:'Can I have a bag?'},
+    {es:'el ticket de compra',uk:'Чек',en:'receipt'},
+    {es:'la devolución',uk:'Повернення',en:'refund / return'},
+    {es:'quiero devolver esto',uk:'Я хочу повернути це',en:'I want to return this'},
+    {es:'no funciona',uk:'Не працює',en:'it doesn\'t work'},
+    {es:'está defectuoso',uk:'Це бракований товар',en:'it\'s defective'},
+    {es:'¿tienen talla más grande?',uk:'Є більший розмір?',en:'Do you have a bigger size?'},
+    {es:'¿dónde están los probadores?',uk:'Де примірювальні?',en:'Where are the fitting rooms?'},
+    {es:'la sección de...',uk:'Відділ...',en:'the ... section'},
+    {es:'está agotado',uk:'Немає в наявності',en:'it\'s out of stock'},
+    {es:'¿cuándo llega nueva mercancía?',uk:'Коли буде нова партія?',en:'When will new stock arrive?'},
+    {es:'el horario de atención',uk:'Години роботи',en:'opening hours'},
+    {es:'¿a qué hora cierran?',uk:'О котрій закриваєтесь?',en:'What time do you close?'},
+    {es:'la lista de la compra',uk:'Список покупок',en:'shopping list'},
+    {es:'el carrito',uk:'Візок',en:'shopping cart / trolley'},
+    {es:'la cesta',uk:'Кошик',en:'shopping basket'},
+    {es:'el escaparate',uk:'Вітрина',en:'shop window'},
+    {es:'las rebajas',uk:'Розпродаж',en:'sales'},
+    {es:'el precio',uk:'Ціна',en:'price'},
+    {es:'el cambio',uk:'Решта',en:'change (money)'},
+  ],
+
+  'В ресторані': [
+    {es:'una mesa para dos, por favor',uk:'Столик на двох, будь ласка',en:'A table for two, please'},
+    {es:'¿tienen mesa libre?',uk:'Є вільний столик?',en:'Do you have a free table?'},
+    {es:'quisiera reservar una mesa',uk:'Я хотів би забронювати столик',en:'I\'d like to book a table'},
+    {es:'la carta, por favor',uk:'Меню, будь ласка',en:'The menu, please'},
+    {es:'¿qué recomienda?',uk:'Що порекомендуєте?',en:'What do you recommend?'},
+    {es:'¿cuál es el plato del día?',uk:'Яка страва дня?',en:'What\'s the dish of the day?'},
+    {es:'de primero quiero...',uk:'На перше я хочу...',en:'For the first course I\'d like...'},
+    {es:'de segundo quiero...',uk:'На друге я хочу...',en:'For the second course I\'d like...'},
+    {es:'de postre...',uk:'На десерт...',en:'For dessert...'},
+    {es:'para beber...',uk:'Для пиття...',en:'To drink...'},
+    {es:'sin gluten',uk:'Без глютену',en:'gluten-free'},
+    {es:'sin lactosa',uk:'Без лактози',en:'lactose-free'},
+    {es:'soy vegetariano',uk:'Я вегетаріанець',en:'I\'m vegetarian'},
+    {es:'soy alérgico a...',uk:'Я алергічний на...',en:'I\'m allergic to...'},
+    {es:'¿está incluido el IVA?',uk:'ПДВ включено?',en:'Is VAT included?'},
+    {es:'la cuenta, por favor',uk:'Рахунок, будь ласка',en:'The bill, please'},
+    {es:'¿puedo pagar por separado?',uk:'Можна заплатити окремо?',en:'Can we pay separately?'},
+    {es:'invita la casa',uk:'За рахунок закладу',en:'it\'s on the house'},
+    {es:'está muy rico',uk:'Дуже смачно',en:'it\'s very tasty'},
+    {es:'está salado',uk:'Дуже солоне',en:'it\'s too salty'},
+    {es:'está frío',uk:'Це холодне',en:'it\'s cold'},
+    {es:'me falta un tenedor',uk:'Мені не вистачає вилки',en:'I\'m missing a fork'},
+    {es:'el tenedor',uk:'Вилка',en:'fork'},
+    {es:'el cuchillo',uk:'Ніж',en:'knife'},
+    {es:'la cuchara',uk:'Ложка',en:'spoon'},
+    {es:'la servilleta',uk:'Серветка',en:'napkin'},
+    {es:'el vaso',uk:'Склянка',en:'glass'},
+    {es:'la copa',uk:'Келих',en:'wine glass'},
+    {es:'el plato',uk:'Тарілка',en:'plate'},
+    {es:'la propina',uk:'Чайові',en:'tip'},
+  ],
+
+  'Кондитерська': [
+    {es:'la pastelería',uk:'Кондитерська',en:'pastry shop / bakery'},
+    {es:'la panadería',uk:'Пекарня',en:'bakery (bread)'},
+    {es:'¿qué tartas tienen hoy?',uk:'Які торти є сьогодні?',en:'What cakes do you have today?'},
+    {es:'media ración',uk:'Половина порції',en:'half portion'},
+    {es:'para llevar',uk:'З собою',en:'to go / to take away'},
+    {es:'el bollo',uk:'Булочка',en:'bun / roll'},
+    {es:'el cruasán',uk:'Круасан',en:'croissant'},
+    {es:'el hojaldre',uk:'Листкове тісто',en:'puff pastry'},
+    {es:'la magdalena',uk:'Маффін',en:'muffin'},
+    {es:'la tarta',uk:'Торт',en:'cake / tart'},
+    {es:'el bizcocho',uk:'Бісквіт',en:'sponge cake'},
+    {es:'la galleta',uk:'Печиво',en:'biscuit / cookie'},
+    {es:'el brownie',uk:'Брауні',en:'brownie'},
+    {es:'el éclair',uk:'Еклер',en:'éclair'},
+    {es:'el milhojas',uk:'Мільфей',en:'millefeuille'},
+    {es:'el donut',uk:'Пончик',en:'doughnut'},
+    {es:'el churro',uk:'Чурро',en:'churro'},
+    {es:'el flan',uk:'Флан',en:'crème caramel'},
+    {es:'la nata',uk:'Збиті вершки',en:'whipped cream'},
+    {es:'el relleno de chocolate',uk:'Шоколадна начинка',en:'chocolate filling'},
+    {es:'sin azúcar',uk:'Без цукру',en:'sugar-free'},
+    {es:'con azúcar glass',uk:'З цукровою пудрою',en:'with icing sugar'},
+    {es:'¿de qué es el relleno?',uk:'Яка начинка?',en:'What is the filling?'},
+    {es:'una porción',uk:'Один шматок',en:'one slice / portion'},
+    {es:'dos piezas',uk:'Два штуки',en:'two pieces'},
+    {es:'el bombón',uk:'Шоколадне цукерка',en:'chocolate bonbon'},
+    {es:'el mazapán',uk:'Марципан',en:'marzipan'},
+    {es:'el turrón',uk:'Нуга',en:'nougat'},
+  ],
+
+  'Рибний відділ': [
+    {es:'la pescadería',uk:'Рибний відділ / магазин',en:'fishmonger\'s'},
+    {es:'¿el pescado es fresco?',uk:'Риба свіжа?',en:'Is the fish fresh?'},
+    {es:'¿cuándo llegó?',uk:'Коли надійшов?',en:'When did it arrive?'},
+    {es:'me pone un kilo de...',uk:'Зважте мені кіло...',en:'Give me a kilo of...'},
+    {es:'¿me lo puede limpiar?',uk:'Можете почистити?',en:'Can you clean it for me?'},
+    {es:'¿me lo filetea?',uk:'Можете нарізати філе?',en:'Can you fillet it?'},
+    {es:'sin espinas',uk:'Без кісток',en:'boneless'},
+    {es:'el salmón',uk:'Лосось',en:'salmon'},
+    {es:'la merluza',uk:'Хек',en:'hake'},
+    {es:'el atún',uk:'Тунець',en:'tuna'},
+    {es:'el bacalao',uk:'Тріска',en:'cod'},
+    {es:'la dorada',uk:'Дорада',en:'sea bream'},
+    {es:'la lubina',uk:'Сибас',en:'sea bass'},
+    {es:'el rape',uk:'Морський чорт',en:'monkfish'},
+    {es:'las gambas',uk:'Великі креветки',en:'prawns'},
+    {es:'los langostinos',uk:'Тигрові креветки',en:'tiger prawns'},
+    {es:'el pulpo',uk:'Восьминіг',en:'octopus'},
+    {es:'el calamar',uk:'Кальмар',en:'squid'},
+    {es:'la sepia',uk:'Каракатиця',en:'cuttlefish'},
+    {es:'las almejas',uk:'Молюски / Кам\'яний краб',en:'clams'},
+    {es:'los mejillones',uk:'Мідії',en:'mussels'},
+    {es:'las ostras',uk:'Устриці',en:'oysters'},
+    {es:'el centollo',uk:'Краб',en:'crab'},
+    {es:'la langosta',uk:'Омар',en:'lobster'},
+    {es:'congelado',uk:'Заморожений',en:'frozen'},
+    {es:'fresco',uk:'Свіжий',en:'fresh'},
+    {es:'ahumado',uk:'Копчений',en:'smoked'},
+    {es:'en conserva',uk:'Консервований',en:'tinned / canned'},
+  ],
+
+  'Мʼясний відділ': [
+    {es:'la carnicería',uk:'Мʼясний відділ / магазин',en:'butcher\'s'},
+    {es:'¿qué carne tiene hoy?',uk:'Яке мʼясо є сьогодні?',en:'What meat do you have today?'},
+    {es:'medio kilo de...',uk:'Пів кіло...',en:'half a kilo of...'},
+    {es:'¿me lo puede picar?',uk:'Можете перекрутити на фарш?',en:'Can you mince it?'},
+    {es:'la ternera',uk:'Телятина',en:'veal'},
+    {es:'la carne de vaca',uk:'Яловичина',en:'beef'},
+    {es:'el cerdo',uk:'Свинина',en:'pork'},
+    {es:'el cordero',uk:'Баранина',en:'lamb'},
+    {es:'el pollo',uk:'Курятина',en:'chicken'},
+    {es:'el pavo',uk:'Індичка',en:'turkey'},
+    {es:'el conejo',uk:'Кролятина',en:'rabbit'},
+    {es:'la carne picada',uk:'Фарш',en:'minced meat'},
+    {es:'el filete',uk:'Стейк / Філе',en:'steak / fillet'},
+    {es:'el entrecot',uk:'Антрекот',en:'entrecôte'},
+    {es:'el lomo',uk:'Карбонад / Корейка',en:'loin'},
+    {es:'la chuleta',uk:'Відбивна / Котлета',en:'chop / cutlet'},
+    {es:'el muslo',uk:'Стегно',en:'thigh'},
+    {es:'la pechuga',uk:'Грудинка',en:'breast'},
+    {es:'las alitas',uk:'Крильця',en:'wings'},
+    {es:'el jamón',uk:'Хамон / Шинка',en:'ham'},
+    {es:'el chorizo',uk:'Чорізо',en:'chorizo'},
+    {es:'la salchicha',uk:'Сосиска',en:'sausage'},
+    {es:'el tocino',uk:'Сало / Бекон',en:'bacon / lard'},
+    {es:'el hígado',uk:'Печінка',en:'liver'},
+    {es:'sin hueso',uk:'Без кістки',en:'boneless'},
+    {es:'con hueso',uk:'На кістці',en:'on the bone'},
+    {es:'poco hecho',uk:'З кровʼю (слабка прожарка)',en:'rare'},
+    {es:'al punto',uk:'Середня прожарка',en:'medium'},
+    {es:'bien hecho',uk:'Добре прожарений',en:'well done'},
+  ],
+
+  'Овочі та фрукти (магазин)': [
+    {es:'la frutería',uk:'Овочевий / фруктовий магазин',en:'greengrocer\'s'},
+    {es:'¿están maduros?',uk:'Вони стиглі?',en:'Are they ripe?'},
+    {es:'¿me los puede pesar?',uk:'Можете зважити?',en:'Can you weigh them?'},
+    {es:'un kilo de manzanas',uk:'Кіло яблук',en:'a kilo of apples'},
+    {es:'medio kilo de uvas',uk:'Пів кіло винограду',en:'half a kilo of grapes'},
+    {es:'un manojo de...',uk:'Пучок...',en:'a bunch of...'},
+    {es:'una bolsa de...',uk:'Пакет...',en:'a bag of...'},
+    {es:'dos unidades',uk:'Два штуки',en:'two pieces'},
+    {es:'de temporada',uk:'Сезонний',en:'in season'},
+    {es:'ecológico / bio',uk:'Органічний',en:'organic'},
+    {es:'de importación',uk:'Імпортний',en:'imported'},
+    {es:'local',uk:'Місцевий',en:'local'},
+    {es:'maduro',uk:'Стиглий',en:'ripe'},
+    {es:'verde',uk:'Незрілий / Зелений',en:'unripe / green'},
+    {es:'fresco',uk:'Свіжий',en:'fresh'},
+    {es:'¿de dónde son?',uk:'Звідки вони?',en:'Where are they from?'},
+    {es:'¿tienen tomates pera?',uk:'Є томати-сливки?',en:'Do you have plum tomatoes?'},
+    {es:'las hierbas aromáticas',uk:'Зелень / Ароматичні трави',en:'fresh herbs'},
+    {es:'el perejil',uk:'Петрушка',en:'parsley'},
+    {es:'el cilantro',uk:'Коріандр',en:'coriander / cilantro'},
+    {es:'el romero',uk:'Розмарин',en:'rosemary'},
+    {es:'el tomillo',uk:'Чебрець',en:'thyme'},
+    {es:'la albahaca',uk:'Базилік',en:'basil'},
+    {es:'la menta',uk:'Мʼята',en:'mint'},
+    {es:'el jengibre',uk:'Імбир',en:'ginger'},
+    {es:'la canela',uk:'Кориця',en:'cinnamon'},
+    {es:'el pimentón',uk:'Паприка',en:'paprika'},
+    {es:'las especias',uk:'Спеції',en:'spices'},
+  ],
+
+  'Магазин одягу': [
+    {es:'¿qué talla usa?',uk:'Який у вас розмір?',en:'What size do you take?'},
+    {es:'¿tiene esto en mi talla?',uk:'Є це в моєму розмірі?',en:'Do you have this in my size?'},
+    {es:'¿puedo probármelo?',uk:'Можна приміряти?',en:'Can I try it on?'},
+    {es:'los probadores están al fondo',uk:'Примірювальні в кінці зали',en:'Fitting rooms are at the back'},
+    {es:'me queda pequeño',uk:'Мені замало / Тісно',en:'It\'s too small for me'},
+    {es:'me queda grande',uk:'Мені завелико',en:'It\'s too big for me'},
+    {es:'me queda perfecto',uk:'Мені ідеально',en:'It fits perfectly'},
+    {es:'me queda ajustado',uk:'Трохи тісно',en:'It\'s a bit tight'},
+    {es:'me queda holgado',uk:'Трохи вільно',en:'It\'s a bit loose'},
+    {es:'¿lo tiene en otro color?',uk:'Є інший колір?',en:'Do you have it in another colour?'},
+    {es:'¿de qué material es?',uk:'З якого матеріалу?',en:'What is it made of?'},
+    {es:'es de algodón',uk:'Це бавовна',en:'it\'s cotton'},
+    {es:'es de lana',uk:'Це вовна',en:'it\'s wool'},
+    {es:'es de seda',uk:'Це шовк',en:'it\'s silk'},
+    {es:'es de poliéster',uk:'Це поліестер',en:'it\'s polyester'},
+    {es:'es de cuero',uk:'Це шкіра',en:'it\'s leather'},
+    {es:'¿se puede lavar a máquina?',uk:'Можна прати в машині?',en:'Can it be machine washed?'},
+    {es:'hay que lavarlo a mano',uk:'Треба прати вручну',en:'It must be hand washed'},
+    {es:'¿hacen arreglos?',uk:'Робите підгонку?',en:'Do you do alterations?'},
+    {es:'¿incluye el cinturón?',uk:'Пасок входить у комплект?',en:'Does it include the belt?'},
+    {es:'¿hay colecciones nuevas?',uk:'Є нові колекції?',en:'Are there new collections?'},
+    {es:'está de moda',uk:'Це в тренді',en:'it\'s trendy / fashionable'},
+    {es:'el probador',uk:'Примірювальна кабіна',en:'fitting room'},
+    {es:'la talla única',uk:'Один розмір',en:'one size fits all'},
+    {es:'la talla',uk:'Розмір',en:'size'},
+    {es:'la manga',uk:'Рукав',en:'sleeve'},
+    {es:'el cuello',uk:'Комір',en:'collar'},
+    {es:'el dobladillo',uk:'Підгин / Кант',en:'hem'},
+    {es:'la cremallera',uk:'Блискавка',en:'zip'},
+    {es:'el botón',uk:'Ґудзик',en:'button'},
+  ],
+};
+
+let bankCurrentCat = 'all';
+let bankJustAdded = new Set(); // track words added this session
+
+function openBankModal() {
+  bankJustAdded.clear();
+  bankCurrentCat = 'all';
+  document.getElementById('bank-search').value = '';
+  renderBankCats();
+  renderBank();
+  openModal('bank-modal');
+}
+
+function renderBankCats() {
+  const cats = ['all', ...Object.keys(WORD_BANK)];
+  const el = document.getElementById('bank-cats');
+  el.innerHTML = cats.map(c =>
+    `<button class="bank-cat-pill ${bankCurrentCat===c?'active':''}" onclick="setBankCat('${c}')">
+      ${c==='all' ? t('bank_all') : (CAT_ICONS[c]||'📦')+' '+c}
+    </button>`
+  ).join('');
+}
+
+function setBankCat(cat) {
+  bankCurrentCat = cat;
+  renderBankCats();
+  renderBank();
+}
+
+function isAlreadyInDeck(es) {
+  return words.some(w => w.es.toLowerCase() === es.toLowerCase());
+}
+
+function renderBank() {
+  const q = document.getElementById('bank-search').value.toLowerCase().trim();
+
+  let items = [];
+  const cats = bankCurrentCat === 'all' ? Object.keys(WORD_BANK) : [bankCurrentCat];
+  for (const cat of cats) {
+    (WORD_BANK[cat]||[]).forEach(w => items.push({...w, cat}));
+  }
+
+  if (q) items = items.filter(w =>
+    w.es.toLowerCase().includes(q) ||
+    w.uk.toLowerCase().includes(q) ||
+    (w.en||'').toLowerCase().includes(q)
+  );
+
+  const inDeck = items.filter(w => isAlreadyInDeck(w.es)).length;
+  const newCount = items.filter(w => !isAlreadyInDeck(w.es)).length;
+  document.getElementById('bank-footer-info').textContent =
+    T[uiLang].bank_footer(items.length, inDeck, newCount);
+
+  if (!items.length) {
+    document.getElementById('bank-grid').innerHTML =
+      `<div style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted)">${t('bank_empty')}</div>`;
+    return;
+  }
+
+  const safeAttr = s => (s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;');
+
+  document.getElementById('bank-grid').innerHTML = items.map(w => {
+    const added = isAlreadyInDeck(w.es);
+    const justAdded = bankJustAdded.has(w.es);
+    return `<div class="bank-word-item ${added?'already-added':''}">
+      <div class="bank-word-text">
+        <div class="bank-word-es">${w.es}</div>
+        <div class="bank-word-uk">${w.uk}</div>
+        ${w.en ? `<div class="bank-word-en">🇬🇧 ${w.en}</div>` : ''}
+      </div>
+      ${added
+        ? `<span class="bank-added-badge" title="Вже у словнику">${justAdded?'✅':'☑'}</span>`
+        : `<button class="bank-add-btn" onclick="addFromBank('${safeAttr(w.es)}','${safeAttr(w.uk)}','${safeAttr(w.en||'')}','${w.cat}')" title="Додати">+</button>`
+      }
+    </div>`;
+  }).join('');
+}
+
+function addFromBank(es, uk, en, cat) {
+  if (isAlreadyInDeck(es)) return;
+  words.push({ id: Date.now() + Math.random(), es, uk, en, cat, note:'', learned:false, added:Date.now() });
+  saveWords();
+  bankJustAdded.add(es);
+  renderBank();
+  renderStats();
+  renderSidebar();
+}
+
+function addAllVisible() {
+  const q = document.getElementById('bank-search').value.toLowerCase().trim();
+  const cats = bankCurrentCat === 'all' ? Object.keys(WORD_BANK) : [bankCurrentCat];
+  let added = 0;
+  const now = Date.now();
+  for (const cat of cats) {
+    for (const w of (WORD_BANK[cat]||[])) {
+      if (q && !w.es.toLowerCase().includes(q) && !w.uk.toLowerCase().includes(q) && !(w.en||'').toLowerCase().includes(q)) continue;
+      if (!isAlreadyInDeck(w.es)) {
+        words.push({ id: now + Math.random(), es: w.es, uk: w.uk, en: w.en||'', cat, note:'', learned:false, added:now });
+        bankJustAdded.add(w.es);
+        added++;
+      }
+    }
+  }
+  if (added) {
+    saveWords();
+    renderBank();
+    renderStats();
+    renderSidebar();
+  }
+}
+
+// ─── INIT ─────────────────────────────────────────────────
+migrateEnFields();
+renderAll();
+applyLang();
+</script>
+</body>
+</html>
